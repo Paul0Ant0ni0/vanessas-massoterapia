@@ -14,12 +14,13 @@ d.setAttribute('data-theme',dark?'dark':'light');if([88,100,112,125,150].indexOf
 var m=document.querySelector('meta[name="theme-color"]');if(m&&dark)m.setAttribute('content','#17111d');})();
 </script>
 <script>
-(function(){var d=document.documentElement;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash.length>1)return;
-d.classList.add('intro-pending');setTimeout(function(){if(!window.__introStarted)d.classList.remove('intro-pending');},3000);}catch(e){}})();
+(function(){var d=document.documentElement;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash.length>1&&location.hash!=='#inicio')return;
+d.classList.add('intro-pending');setTimeout(function(){if(!window.__introStarted)d.classList.remove('intro-pending');},12000);}catch(e){}})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap"></noscript>
 <style>
 /* ============================================================
    PALETA (extraída da arte da Vanessa: lilás, ameixa, folhagem)
@@ -1038,7 +1039,7 @@ html.perch-on .perch{opacity:1}
     volBox.hidden = !sound.on;
   }
 
-  if (!root || !ctx || reduce) {                    // sem abertura: site direto
+  if (!root || !ctx) {                    // sem abertura: site direto
     if (root) root.remove(); html.classList.remove('intro-pending'); perchOn();
     window.__playIntro = () => {};
     return;
@@ -1057,7 +1058,8 @@ html.perch-on .perch{opacity:1}
   // primeira visita: abertura completa; quem volta em até 30 dias: versão curta;
   // link direto para uma seção: sem abertura
   const seen = parseInt(store.get('vm-intro'), 10);
-  if (html.classList.contains('intro-pending')) {
+  const deep = location.hash.length > 1 && location.hash !== '#inicio';
+  if (!reduce && !deep) {
     const recent = seen && Date.now() - seen < 30 * 864e5;
     start(!recent);
   } else { root.hidden = true; perchOn(); }
