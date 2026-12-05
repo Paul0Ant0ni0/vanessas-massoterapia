@@ -287,7 +287,7 @@ footer a{color:#fff}
 .faq .ans a{color:var(--purple);font-weight:600}
 
 /* ---------- Borboletas 3D (canvas Three.js) ---------- */
-#butterflies{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+#butterflies{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;opacity:.55}
 [data-speed]{will-change:translate}
 
 /* ---------- Controles de acessibilidade ---------- */
@@ -1094,14 +1094,14 @@ function makeButterfly(i) {
 }
 
 /* ---------- Bando: camadas de profundidade (parallax) ---------- */
-const COUNT = isMobile ? 4 : 7;
+const COUNT = isMobile ? 2 : 3;
 const flock = Array.from({ length: COUNT }, (_, i) => {
   const depth = [ 2.5, -1, 1, -3, 3.2, -2, .2 ][i % 7];           // z: perto = grande e rápido
   return {
     ...makeButterfly(i), depth,
-    size: (isMobile ? .8 : 1) * (.3 + (depth + 3) * .065),
+    size: (isMobile ? .7 : .8) * (.3 + (depth + 3) * .04),
     fx: .7 + (i % 3) * .35, fy: .9 + (i % 4) * .3, ph: i * 1.7,   // trajetórias distintas
-    flap: 9 + (i % 4) * 1.4, pos: new THREE.Vector3(), prev: new THREE.Vector3(), heading: 0, boost: 0,
+    flap: 3 + (i % 3) * .5, pos: new THREE.Vector3(), prev: new THREE.Vector3(), heading: 0, boost: 0,
   };
 });
 
@@ -1128,7 +1128,7 @@ function loop() {
   // velocidade de rolagem suavizada (px/s) → energia das asas
   const dy = scrollY - lastY; lastY = scrollY;
   vel += ((on ? dy / Math.max(dt, .001) : 0) - vel) * Math.min(1, dt * 5);
-  const energy = clamp(Math.abs(vel) / 1400, 0, 1.6);
+  const energy = clamp(Math.abs(vel) / 3000, 0, .5);
 
   const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
   const p = scrollY / max;                       // 0..1 progresso da página
@@ -1141,13 +1141,13 @@ function loop() {
     const dist = camera.position.z - b.depth;
     const hh = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * dist, hw = hh * camera.aspect;
     // trajetória guiada pela rolagem + vagar suave no tempo
-    const sx = Math.sin(p * Math.PI * 2 * b.fx + b.ph) * .78 + Math.sin(time * .5 + b.ph) * .08;
-    const sy = Math.sin(p * Math.PI * 2 * b.fy + b.ph * 1.3) * .62 + Math.cos(time * .7 + b.ph) * .07;
+    const sx = Math.sin(p * Math.PI * 2 * b.fx + b.ph) * .5 + Math.sin(time * .3 + b.ph) * .05;
+    const sy = Math.sin(p * Math.PI * 2 * b.fy + b.ph * 1.3) * .4 + Math.cos(time * .4 + b.ph) * .04;
     const tx = sx * hw, ty = sy * hh;
     // acompanha o sentido da rolagem: quem está perto sobe/desce mais (paralaxe)
-    const drift = on ? clamp(vel / 2500, -1, 1) * (b.depth + 4) * .06 : 0;
-    b.pos.x += (tx - b.pos.x) * Math.min(1, dt * 2.2);
-    b.pos.y += (ty + drift - b.pos.y) * Math.min(1, dt * 2.2);
+    const drift = on ? clamp(vel / 2500, -1, 1) * (b.depth + 4) * .02 : 0;
+    b.pos.x += (tx - b.pos.x) * Math.min(1, dt * 1.1);
+    b.pos.y += (ty + drift - b.pos.y) * Math.min(1, dt * 1.1);
     b.pos.z = b.depth + Math.sin(time * .6 + b.ph) * .3;
 
     // direção do voo
@@ -1162,13 +1162,13 @@ function loop() {
     b.root.scale.setScalar(b.size);
 
     // batida de asas: mais forte quanto mais se rola
-    const f = on ? b.flap * (1 + energy * .9) : 0;
+    const f = on ? b.flap * (1 + energy * .4) : 0;
     b.boost += ((on ? 1 : 0) - b.boost) * Math.min(1, dt * 3);
     const wave = on ? Math.sin(time * f + b.ph) : .55;
-    const ang = (.25 + (.5 + energy * .25) * (wave * .5 + .5)) * 1.25;   // 0.3 → ~1.4 rad
+    const ang = (.35 + (.3 + energy * .1) * (wave * .5 + .5)) * 1.1;   // 0.3 → ~1.4 rad
     b.right.rotation.y = -ang; b.left.rotation.y = ang;
-    b.tilt.position.y = on ? Math.sin(time * f + b.ph) * .03 : 0;
-    b.tilt.rotation.x = -.55 + (on ? Math.sin(time * 1.3 + b.ph) * .08 : 0);
+    b.tilt.position.y = on ? Math.sin(time * f + b.ph) * .01 : 0;
+    b.tilt.rotation.x = -.55 + (on ? Math.sin(time * .8 + b.ph) * .04 : 0);
   });
 
   renderer.render(scene, camera);
