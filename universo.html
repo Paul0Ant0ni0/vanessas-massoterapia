@@ -169,6 +169,42 @@ html.still .m-card{opacity:1;transform:none}html.still .m-card.soon{opacity:.55}
 .btn[hidden],.pill[hidden]{display:none}
 .btn.gold[aria-pressed="true"]{background:var(--gold);color:#2a1c06;border-color:var(--gold2);box-shadow:0 0 0 4px rgba(242,196,109,.25)}
 @media(max-width:700px){.top{position:relative}#motionBtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}#motionBtn{width:44px;padding:0;justify-content:center}.vol input{width:90px}}
+.stage.sq{aspect-ratio:1/1;max-width:560px;margin:0 auto}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:.9rem}
+.tabs button[aria-selected="true"]{border-color:var(--gold);background:rgba(242,196,109,.16)}
+[role=tabpanel][hidden]{display:none}
+.breath{margin-top:18px;text-align:center}
+.breath[hidden]{display:none}
+.breath-orb{width:90px;height:90px;margin:0 auto 10px;border-radius:50%;background:radial-gradient(circle,var(--bc,#f2c46d) 0%,transparent 70%);transform:scale(.55);transition:transform 4s ease-in-out}
+.breath-orb.in{transform:scale(1.15)}
+.breath p{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-style:italic}
+.yantra{position:absolute;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.yantra svg{width:34px;height:34px;transition:transform .3s,filter .4s;filter:drop-shadow(0 0 0 transparent)}
+.yantra:hover svg{transform:scale(1.15)}
+.yantra.on svg,.body-map.all .yantra svg{transform:scale(1.25);filter:drop-shadow(0 0 10px var(--pc)) drop-shadow(0 0 22px var(--pc))}
+.yantra.ghost{opacity:.35;cursor:default}
+.body-map .nadi{fill:none;stroke-width:2.4;stroke-linecap:round;opacity:.25;transition:opacity .4s}
+.body-map .nadi.on{opacity:1}
+.snd-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.snd{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:10px}
+.snd.on{border-color:var(--sc);box-shadow:0 0 0 1px var(--sc),0 0 30px -8px var(--sc)}
+.snd-top{display:flex;gap:14px;align-items:center}
+.snd-ill{flex:none;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:color-mix(in srgb,var(--sc) 18%,transparent);color:var(--sc)}
+.snd-ill svg{width:40px;height:40px}
+.snd.on .snd-ill svg{animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.1)}}
+.snd h3{font-size:1.5rem}
+.snd .cat{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sc);font-weight:600}
+.snd p{color:var(--muted);font-size:.92rem}
+.snd .row .btn{min-height:44px;padding:0 18px}
+.geo-blocks{display:grid;gap:10px}
+.geo-blocks div{padding:14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.geo-blocks strong{display:block;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.geo-blocks .m strong{color:#7fb6f0}.geo-blocks .n strong{color:#9fd0a8}.geo-blocks .e strong{color:#d6b3ff}
+.geo-blocks p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chips span{padding:4px 10px;border-radius:999px;background:rgba(242,196,109,.14);border:1px solid rgba(242,196,109,.35);font-weight:600;font-size:.85rem}
 </style>
 </head>
 <body>
@@ -197,12 +233,15 @@ html.still .m-card{opacity:1;transform:none}html.still .m-card.soon{opacity:.55}
       <p>Uma jornada sensorial pelo corpo, pelas cores e pelos sons.</p>
     </div>
     <nav class="menu-grid" aria-label="Áreas do Universo do Bem-Estar">
-      <a class="m-card" href="#cromoterapia" style="--c:#f0a35c;animation-delay:.05s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg></span><span><h3>Cromoterapia</h3><p>Luz e cores: escolha uma cor e veja o ambiente se transformar.</p><span class="go">Explorar →</span></span></a>
-      <a class="m-card" href="#chakras" style="--c:#b48be6;animation-delay:.15s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="4" r="2"/><circle cx="12" cy="9" r="1.6"/><circle cx="12" cy="13" r="1.6"/><circle cx="12" cy="17" r="1.6"/><circle cx="12" cy="21" r="1.6"/></svg></span><span><h3>Chakras</h3><p>Centros energéticos: um mapa luminoso do corpo, ponto a ponto.</p><span class="go">Explorar →</span></span></a>
-      <a class="m-card" href="#frequencias" style="--c:#7fb6f0;animation-delay:.25s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0 2 3 2 3"/></svg></span><span><h3>Frequências</h3><p>Hertz e ondas sonoras: um laboratório para ver e ouvir o som.</p><span class="go">Explorar →</span></span></a>
-      <div class="m-card soon" style="--c:#9fd0a8;animation-delay:.35s" aria-label="Sons: instrumentos e paisagens sonoras. Em breve."><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 14a8 8 0 0 0 16 0z"/><path d="M12 4v4"/></svg></span><span><h3>Sons</h3><p>Tigelas, sinos e paisagens da natureza.</p><span class="tag">Em breve</span></span></div>
-      <div class="m-card soon" style="--c:#f2c46d;animation-delay:.45s" aria-label="Mandalas: geometria e proporções. Em breve."><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v18M3 12h18"/></svg></span><span><h3>Mandalas</h3><p>Geometria, proporções e criações únicas.</p><span class="tag">Em breve</span></span></div>
-      <div class="m-card soon" style="--c:#e79ac0;animation-delay:.55s" aria-label="Cimática: padrões produzidos por vibrações. Em breve."><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 12c4-4 14 4 18 0M12 3c-4 4 4 14 0 18"/></svg></span><span><h3>Cimática</h3><p>Padrões visuais formados por vibrações.</p><span class="tag">Em breve</span></span></div>
+      <a class="m-card" href="#cromoterapia" style="--c:#f0a35c;animation-delay:0.05s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg></span><span><h3>Cromoterapia</h3><p>Luz e cores: escolha uma cor e veja o ambiente se transformar.</p><span class="go">Explorar →</span></span></a>
+      <a class="m-card" href="#chakras" style="--c:#b48be6;animation-delay:0.12s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="2"/><circle cx="12" cy="9" r="1.6"/><circle cx="12" cy="13" r="1.6"/><circle cx="12" cy="17" r="1.6"/><circle cx="12" cy="21" r="1.6"/></svg></span><span><h3>Chakras</h3><p>Centros energéticos: um mapa luminoso do corpo, ponto a ponto.</p><span class="go">Explorar →</span></span></a>
+      <a class="m-card" href="#elementos" style="--c:#e8b04f;animation-delay:0.19s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="13" width="7" height="7"/><path d="M17 4a5 5 0 1 0 3 9a4 4 0 1 1-3-9z"/><path d="M12 3l4 7H8z"/></svg></span><span><h3>Os 5 Elementos</h3><p>Terra, água, fogo, ar e éter: onde vivem no corpo e como cuidar de cada um.</p><span class="go">Explorar →</span></span></a>
+      <a class="m-card" href="#linhas" style="--c:#8fd3c3;animation-delay:0.26s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3"/><path d="M12 21c-6-3 6-6 0-9s6-6 0-9"/><path d="M12 21c6-3-6-6 0-9s-6-6 0-9"/></svg></span><span><h3>Linhas de energia</h3><p>Linhas de Ley na Terra e as nadis e meridianos no corpo.</p><span class="go">Explorar →</span></span></a>
+      <a class="m-card" href="#frequencias" style="--c:#7fb6f0;animation-delay:0.33s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0 2 3 2 3"/></svg></span><span><h3>Frequências</h3><p>Hertz e ondas sonoras: um laboratório para ver e ouvir o som.</p><span class="go">Explorar →</span></span></a>
+      <a class="m-card" href="#sons" style="--c:#9fd0a8;animation-delay:0.40s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a8 8 0 0 0 16 0z"/><path d="M12 4v4"/></svg></span><span><h3>Sons</h3><p>Tigelas, sinos e paisagens da natureza para ouvir e combinar.</p><span class="go">Explorar →</span></span></a>
+      <a class="m-card" href="#mandalas" style="--c:#f2c46d;animation-delay:0.47s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v18M3 12h18"/></svg></span><span><h3>Mandalas</h3><p>Gere mandalas únicas com geometria, cor e som.</p><span class="go">Explorar →</span></span></a>
+      <a class="m-card" href="#geometria" style="--c:#d6b3ff;animation-delay:0.54s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="8" r="4"/><circle cx="12" cy="16" r="4"/><circle cx="8.5" cy="10" r="4"/><circle cx="15.5" cy="10" r="4"/></svg></span><span><h3>Geometria sagrada</h3><p>Flor da Vida, proporção áurea, Fibonacci, Metatron e fractais.</p><span class="go">Explorar →</span></span></a>
+      <a class="m-card" href="#cimatica" style="--c:#e79ac0;animation-delay:0.61s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 12c4-4 14 4 18 0M12 3c-4 4 4 14 0 18"/></svg></span><span><h3>Cimática</h3><p>Veja a areia formar desenhos com vibrações.</p><span class="go">Explorar →</span></span></a>
     </nav>
     <div class="bridge">
       <div><h3>Quer sentir uma pausa de verdade?</h3><p>Nada substitui o toque. Agende seu horário com a Vanessa.</p></div>
@@ -316,6 +355,180 @@ html.still .m-card{opacity:1;transform:none}html.still .m-card.soon{opacity:.55}
         <p>Valores muito citados em conteúdos de meditação. Toque em um para ver e, se quiser, ouvir.</p>
         <div class="lib" id="fLib" role="group" aria-label="Frequências populares"></div>
         <div id="fCard" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== OS 5 ELEMENTOS ===================== -->
+<section class="view" id="v-elem" data-view="elementos" hidden>
+  <div class="wrap">
+    <a class="btn line back-menu" href="#menu">← Voltar ao Universo</a>
+    <div class="view-head">
+      <span class="eyebrow">Terra · Água · Fogo · Ar · Éter</span>
+      <h2 tabindex="-1">Os 5 Elementos</h2>
+      <p class="lead">Na tradição tântrica e no yoga, os cinco grandes elementos (Pancha Mahabhuta) são associados aos cinco primeiros chakras, da base da coluna até a garganta. Toque em um elemento para ver onde ele vive no corpo, o que simboliza e práticas para cuidar dele.</p>
+    </div>
+    <div class="exp">
+      <div>
+        <div class="body-map" id="elMap"></div>
+        <div class="ck-list" id="elList" role="group" aria-label="Escolha um elemento"></div>
+        <div class="journey">
+          <button class="btn gold" id="eStart" type="button">Alinhar os cinco elementos</button>
+          <button class="btn line" id="ePause" type="button" hidden>Pausar</button>
+          <button class="btn line" id="eStop" type="button" hidden>Encerrar</button>
+        </div>
+        <div class="breath" id="eBreath" hidden aria-live="polite"><div class="breath-orb" id="eOrb"></div><p id="eBreathTxt"></p></div>
+        <div class="final" id="elFinal" hidden><p>Terra, água, fogo, ar e éter: você percorreu os cinco. Fique mais um instante sentindo o corpo inteiro.</p></div>
+      </div>
+      <div class="panel" id="elPanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LINHAS DE ENERGIA ===================== -->
+<section class="view" id="v-linhas" data-view="linhas" hidden>
+  <div class="wrap">
+    <a class="btn line back-menu" href="#menu">← Voltar ao Universo</a>
+    <div class="view-head">
+      <span class="eyebrow">Na Terra e no corpo</span>
+      <h2 tabindex="-1">Linhas de energia</h2>
+      <p class="lead">Várias tradições descrevem linhas por onde a energia circularia: na paisagem, as linhas de Ley; no corpo, as nadis do yoga e os meridianos da medicina tradicional chinesa.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Linhas de energia">
+      <button role="tab" type="button" id="tabTerra" aria-selected="true" aria-controls="pTerra">Na Terra: linhas de Ley</button>
+      <button role="tab" type="button" id="tabCorpo" aria-selected="false" aria-controls="pCorpo" tabindex="-1">No corpo: nadis e meridianos</button>
+    </div>
+    <div role="tabpanel" id="pTerra" aria-labelledby="tabTerra">
+      <div class="exp">
+        <div>
+          <div class="stage sq"><canvas id="leyCanvas" role="img" aria-label="Mapa ilustrativo com pontos e alinhamentos"></canvas></div>
+          <div class="row" style="margin-top:14px"><button class="btn gold" id="leyNew" type="button">Gerar pontos ao acaso</button><span class="note" id="leyCount" style="margin:0" aria-live="polite"></span></div>
+        </div>
+        <div class="panel">
+          <h3>Linhas de Ley</h3>
+          <span class="lbl">História</span>
+          <p>Em 1921, o inglês Alfred Watkins notou que igrejas antigas, pedras e colinas pareciam se alinhar em linhas retas na paisagem. Ele chamou esses alinhamentos de “leys” e, no livro <i>The Old Straight Track</i> (1925), propôs que fossem antigos caminhos de viagem.</p>
+          <span class="lbl">Interpretação espiritual</span>
+          <p>A partir dos anos 1960, autores como John Michell e o movimento Nova Era passaram a descrever as linhas de Ley como correntes de energia da Terra, que se cruzariam em lugares sagrados. Para muitas pessoas, esses lugares são pontos de peregrinação e contemplação.</p>
+          <span class="lbl">O que a ciência diz</span>
+          <p>Não há medição que comprove energia nessas linhas. Quando existem muitos pontos num mapa, alinhamentos aparecem por puro acaso. Experimente no mapa ao lado: os pontos são sorteados e, mesmo assim, surgem linhas.</p>
+        </div>
+      </div>
+    </div>
+    <div role="tabpanel" id="pCorpo" aria-labelledby="tabCorpo" hidden>
+      <div class="exp">
+        <div>
+          <div class="body-map" id="ndMap"></div>
+          <div class="ck-list" id="ndList" role="group" aria-label="Mostrar nadi"></div>
+          <div class="journey">
+            <button class="btn gold" id="nStart" type="button">Respiração alternada guiada</button>
+            <button class="btn line" id="nStop" type="button" hidden>Encerrar</button>
+          </div>
+          <div class="breath" id="nBreath" hidden aria-live="polite"><p id="nBreathTxt"></p></div>
+        </div>
+        <div class="panel" id="ndPanel" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SONS ===================== -->
+<section class="view" id="v-sons" data-view="sons" hidden>
+  <div class="wrap">
+    <a class="btn line back-menu" href="#menu">← Voltar ao Universo</a>
+    <div class="view-head">
+      <span class="eyebrow">Instrumentos e paisagens sonoras</span>
+      <h2 tabindex="-1">Sons</h2>
+      <p class="lead">Ouça timbres de tigelas e sinos e paisagens da natureza. Você pode tocar mais de um ao mesmo tempo e criar sua própria combinação. Todos os sons são criados aqui mesmo, no navegador.</p>
+    </div>
+    <div class="row" style="margin-bottom:18px"><button class="btn line" id="sStopAll" type="button">■ Parar todos os sons</button></div>
+    <div class="snd-grid" id="sGrid"></div>
+    <p class="note">A frequência de um instrumento depende do tamanho, do material, da nota e da forma de tocar. Por isso, não existe uma “frequência da tigela tibetana” única.</p>
+  </div>
+</section>
+
+<!-- ===================== MANDALAS ===================== -->
+<section class="view" id="v-mandalas" data-view="mandalas" hidden>
+  <div class="wrap">
+    <a class="btn line back-menu" href="#menu">← Voltar ao Universo</a>
+    <div class="view-head">
+      <span class="eyebrow">Geometria e proporções</span>
+      <h2 tabindex="-1">Mandalas</h2>
+      <p class="lead">Cada mandala é gerada por um algoritmo a partir dos parâmetros abaixo. A mesma semente sempre gera a mesma mandala. Passe o mouse ou o dedo sobre ela.</p>
+    </div>
+    <div class="exp">
+      <div>
+        <div class="stage sq"><canvas id="mdCanvas" role="img" aria-label="Mandala gerada"></canvas></div>
+        <div class="row" style="margin-top:14px">
+          <button class="btn gold" id="mdNew" type="button">✦ Nova mandala</button>
+          <button class="btn line" id="mdSound" type="button" aria-pressed="false">Ouvir com a frequência</button>
+          <button class="btn line" id="mdSave" type="button">Baixar imagem</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ctl"><label for="mdDiv">Simetria (divisões) <output id="mdDivOut">12</output></label><input id="mdDiv" type="range" min="4" max="24" step="1" value="12"></div>
+        <div class="ctl"><label for="mdLay">Complexidade (camadas) <output id="mdLayOut">6</output></label><input id="mdLay" type="range" min="2" max="9" step="1" value="6"></div>
+        <div class="ctl"><label for="mdHz">Frequência (parâmetro artístico) <output id="mdHzOut">432 Hz</output></label><input id="mdHz" type="range" min="100" max="900" step="1" value="432"></div>
+        <div class="ctl"><label for="mdSpd">Velocidade <output id="mdSpdOut">30%</output></label><input id="mdSpd" type="range" min="0" max="100" step="5" value="30"></div>
+        <div class="ctl"><label for="mdSeed">Semente <output id="mdSeedOut"></output></label><input id="mdSeed" type="range" min="1" max="9999" step="1" value="1618"></div>
+        <span class="lbl">Paleta</span>
+        <div class="seg" id="mdPal" role="group" aria-label="Paleta">
+          <button type="button" data-p="dourado" aria-pressed="true">Dourado</button><button type="button" data-p="azul" aria-pressed="false">Azul</button><button type="button" data-p="violeta" aria-pressed="false">Violeta</button><button type="button" data-p="chakras" aria-pressed="false">Chakras</button>
+        </div>
+        <div class="row" style="margin-top:12px"><button class="btn line" id="mdGold" type="button" aria-pressed="true">Proporção áurea nos raios</button></div>
+        <p class="note">A ligação entre Hertz e o desenho é uma escolha artística de programação, não uma lei física. A frequência muda o número de harmônicos (detalhes) e o ritmo da pulsação.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GEOMETRIA SAGRADA ===================== -->
+<section class="view" id="v-geo" data-view="geometria" hidden>
+  <div class="wrap">
+    <a class="btn line back-menu" href="#menu">← Voltar ao Universo</a>
+    <div class="view-head">
+      <span class="eyebrow">Matemática, natureza e símbolo</span>
+      <h2 tabindex="-1">Geometria sagrada</h2>
+      <p class="lead">Formas que encantam há milênios. Em cada uma, separamos o que é matemática, o que se observa na natureza e o que é interpretação espiritual.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Formas" id="geoTabs"></div>
+    <div class="exp" style="margin-top:18px">
+      <div>
+        <div class="stage sq"><canvas id="geoCanvas" role="img"></canvas></div>
+        <div id="geoCtl"></div>
+        <div class="row" style="margin-top:12px"><button class="btn line" id="geoReplay" type="button">↺ Desenhar de novo</button></div>
+      </div>
+      <div class="panel" id="geoPanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CIMÁTICA ===================== -->
+<section class="view" id="v-cim" data-view="cimatica" hidden>
+  <div class="wrap">
+    <a class="btn line back-menu" href="#menu">← Voltar ao Universo</a>
+    <div class="view-head">
+      <span class="eyebrow">Padrões de vibração</span>
+      <h2 tabindex="-1">Cimática</h2>
+      <p class="lead">Quando uma placa com areia vibra, a areia sai das partes que mais se mexem e se acumula nas linhas que ficam paradas. É o experimento das placas de Chladni. Mude a frequência e veja um novo desenho se formar.</p>
+    </div>
+    <div class="exp">
+      <div>
+        <div class="stage sq"><canvas id="cmCanvas" role="img" aria-label="Simulação de placa com areia"></canvas></div>
+        <div class="ctl"><label for="cmHz">Frequência <output id="cmHzOut"></output></label><input id="cmHz" type="range" min="0" max="15" step="1" value="4"></div>
+        <div class="row" style="margin-top:14px">
+          <button class="btn gold" id="cmShake" type="button">Espalhar a areia</button>
+          <button class="btn line" id="cmSound" type="button" aria-pressed="false">Ouvir a frequência</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Como funciona</h3>
+        <p>Cada frequência faz a placa vibrar num “modo” diferente. As linhas onde a placa não se mexe são chamadas de <b>linhas nodais</b>, e é nelas que a areia se junta.</p>
+        <p>Frequências mais altas costumam gerar desenhos com mais linhas e mais detalhes.</p>
+        <span class="lbl" id="cmModeLbl">Modo atual</span>
+        <p id="cmMode" aria-live="polite"></p>
+        <p class="note">Esta é uma simulação inspirada no fenômeno físico, com um modelo matemático simplificado. Os valores em Hz são ilustrativos: numa placa real, eles dependem do tamanho, da espessura e do material.</p>
       </div>
     </div>
   </div>
@@ -800,13 +1013,14 @@ html.still .m-card{opacity:1;transform:none}html.still .m-card.soon{opacity:.55}
   leave.frequencias = () => { fOn = false; cancelAnimationFrame(wRaf); stopTone(); };
 
   /* =============== segurança do áudio =============== */
-  addEventListener('keydown', e => { if (e.key === 'Escape') { if (playing) stopTone(); Sound.stopPad(); } });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { stopTone(); Sound.stopPad(); } });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { if (playing) stopTone(); Sound.stopPad(); (window.UNI_STOP || []).forEach(f => f()); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { stopTone(); Sound.stopPad(); (window.UNI_STOP || []).forEach(f => f()); } });
   onSoundOn = () => { if (cOn) Sound.pad(cA.f); };
 
-  route();
-  Fairy.start();
+  window.UNI = { $, store, Sound, Fairy, enter, leave, motionListeners, route, hex2rgb, rgba, lerp, clamp, TAU, isMotion: () => motion };
 })();
 </script>
+<script src="universo-extra.js"></script>
+<script>UNI.route(); UNI.Fairy.start();</script>
 </body>
 </html>
