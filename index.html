@@ -412,6 +412,15 @@ html.perch-on .perch{opacity:1}
 .perch .pw{transform-origin:12px 10px;animation:perch-flap 7s ease-in-out infinite}
 @keyframes perch-flap{0%,78%,100%{transform:scaleX(1)}83%{transform:scaleX(.35)}88%{transform:scaleX(1)}92%{transform:scaleX(.5)}96%{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.perch .pw{animation:none}}
+
+/* ---------- Chamada do Universo do Bem-Estar ---------- */
+.ut{display:grid;gap:28px;align-items:center;padding:40px 28px;border-radius:28px;background:radial-gradient(600px 300px at 90% 0%,rgba(242,196,109,.25),transparent 70%),linear-gradient(135deg,#140f26,#2a1d45);color:#efe6f7;overflow:hidden}
+@media(min-width:800px){.ut{grid-template-columns:1.4fr .6fr;padding:52px}}
+.ut h2{color:#fff6e6}.ut .sub{color:#d6c9e4;margin-bottom:24px}.ut .eyebrow{color:#f2c46d}.ut .eyebrow::before{background:#f2c46d}
+.ut .btn.primary{background:#f2c46d;color:#2a1c06;box-shadow:0 8px 24px rgba(242,196,109,.25)}.ut .btn.primary:hover{background:#ffdf9e}
+.ut-list{list-style:none;display:grid;gap:12px}
+.ut-list li{display:flex;align-items:center;gap:12px;font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#fff6e6}
+.ut-list span{width:14px;height:14px;border-radius:50%;background:var(--d);box-shadow:0 0 14px 4px color-mix(in srgb,var(--d) 55%,transparent)}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"Vanessa's Massoterapia","description":"Massoterapia, Quick Massage, drenagem linfática e reflexologia em Campinas. Parcerias de bem-estar (wellness) para empresas e eventos.","telephone":"+55 19 92000-5690","email":"vanessaaquick@gmail.com","url":"https://www.instagram.com/vanessasmassoterapia/","address":{"@type":"PostalAddress","streetAddress":"Rua Rachid Elias Zakia, 181 - Clube AABB","addressLocality":"Campinas","addressRegion":"SP","addressCountry":"BR"},"paymentAccepted":"Pix, dinheiro, cartão de crédito, cartão de débito","areaServed":"Campinas, SP"}
@@ -1125,6 +1134,7 @@ html.perch-on .perch{opacity:1}
         <li><a href="#diferenciais">Diferenciais</a></li>
         <li><a href="#avaliacoes">Avaliações</a></li>
         <li><a href="#faq">FAQ</a></li>
+        <li><a href="universo.html">Universo</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
@@ -1139,6 +1149,7 @@ html.perch-on .perch{opacity:1}
       <li><a href="#diferenciais">Diferenciais</a></li>
       <li><a href="#avaliacoes">Avaliações</a></li>
       <li><a href="#faq">FAQ</a></li>
+      <li><a href="universo.html">Universo do Bem-Estar</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
     <a class="btn primary" href="#orcamento">Agendar horário</a>
@@ -1432,6 +1443,25 @@ html.perch-on .perch{opacity:1}
   </div>
 </section>
 
+<!-- ===================== UNIVERSO DO BEM-ESTAR (chamada) ===================== -->
+<section id="universo" class="universo-teaser">
+  <div class="wrap">
+    <div class="ut reveal">
+      <div>
+        <div class="eyebrow">Novo · Experiência interativa</div>
+        <h2>Universo do Bem-Estar</h2>
+        <p class="sub">Uma jornada sensorial pelo corpo, pelas cores e pelos sons. Explore a cromoterapia, os chakras e as frequências sonoras com a fada como guia.</p>
+        <a class="btn primary" href="universo.html">Explorar o Universo</a>
+      </div>
+      <ul class="ut-list" aria-label="O que você encontra">
+        <li><span style="--d:#f0a35c"></span>Cromoterapia</li>
+        <li><span style="--d:#b48be6"></span>Chakras</li>
+        <li><span style="--d:#7fb6f0"></span>Frequências</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== FAQ ===================== -->
 <section id="faq">
   <div class="wrap">
@@ -1548,6 +1578,7 @@ html.perch-on .perch{opacity:1}
   <div class="wrap">
     <a class="logo" href="#inicio">Vanessa's Massoterapia</a>
     <p>Massoterapia · Bem-estar · Relaxamento · Campinas, SP</p>
+    <p><a href="universo.html">Universo do Bem-Estar</a></p>
     <p class="libras-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V6.500a1.500 1.500 0 0 1 3 0V11M11 10V5a1.500 1.500 0 0 1 3 0v6M14 9V6.500a1.500 1.500 0 0 1 3 0V14c0 4-2.500 6-5.500 6S7 18 6 15.500l-1.500-3a1.400 1.400 0 0 1 2.400-1.400L8 13"/></svg>Site com tradução em Libras (VLibras): clique no ícone de mãos e selecione o texto.</p>
     <p style="margin-top:10px">© <span id="y"></span> Vanessa's Massoterapia. Todos os direitos reservados.</p>
   </div>

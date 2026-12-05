@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universo do Bem-Estar · Vanessa's Massoterapia</title>
+<meta name="description" content="Uma jornada sensorial pelo corpo, pelas cores e pelos sons: explore cromoterapia, chakras e frequências sonoras de forma interativa e educativa.">
+<meta name="theme-color" content="#0b0a18">
+<script>
+(function(){try{var f=parseFloat(localStorage.getItem('vm-fs'))||100;if([88,100,112,125,150].indexOf(f)<0)f=100;document.documentElement.style.fontSize=f+'%';}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap"></noscript>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b0a18;--bg2:#15122a;--ink:#f3ead8;--muted:#c8bdd6;--gold:#f2c46d;--gold2:#ffdf9e;
+  --card:rgba(255,255,255,.05);--card2:rgba(255,255,255,.09);--line:rgba(255,255,255,.14);--r:20px;
+  --accent:#f2c46d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:radial-gradient(1200px 700px at 70% -10%,#2a1d45 0%,transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));background-attachment:fixed;min-height:100vh;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.1;color:#fff6e6}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:#241a0a;padding:10px 16px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* cabeçalho */
+.top{position:sticky;top:0;z-index:30;background:rgba(11,10,24,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:.92rem;min-height:44px}
+.back svg{width:18px;height:18px}
+.ctrls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.88rem}
+.pill:hover{background:var(--card2)}
+.pill[aria-pressed="true"]{border-color:var(--gold);background:rgba(242,196,109,.16)}
+.pill svg{width:18px;height:18px}
+.vol{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted)}
+.vol[hidden]{display:none}
+input[type=range]{accent-color:var(--gold);min-height:32px}
+.vol input{width:110px}
+
+/* vistas */
+.view{padding:44px 0 72px}
+.view[hidden]{display:none}
+.view-head{margin-bottom:28px}
+.view-head h2{font-size:clamp(2.2rem,6vw,3.4rem);outline:none}
+.eyebrow{display:inline-block;letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:600;color:var(--gold);margin-bottom:10px}
+.lead{color:var(--muted);max-width:44em;font-size:1.05rem}
+.back-menu{margin-bottom:22px}
+
+/* hero e menu */
+.hero{padding:40px 0 10px;text-align:center}
+.hero h1{font-size:clamp(2.6rem,8vw,4.6rem);font-style:italic;outline:none}
+.hero p{color:var(--muted);font-size:clamp(1.05rem,2.6vw,1.3rem);margin:12px auto 0;max-width:30em}
+.menu-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:40px}
+.m-card{position:relative;display:flex;gap:16px;align-items:flex-start;padding:24px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);text-decoration:none;transition:transform .3s,border-color .3s,background .3s;opacity:0;transform:translateY(14px);animation:rise .7s forwards}
+a.m-card:hover{transform:translateY(-4px);border-color:var(--c,var(--gold));background:var(--card2)}
+.m-card .ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--c,var(--gold)) 22%,transparent);color:var(--c,var(--gold))}
+.m-card .ic svg{width:28px;height:28px}
+.m-card h3{font-size:1.6rem;margin-bottom:2px}
+.m-card p{color:var(--muted);font-size:.94rem}
+.m-card .go{display:inline-block;margin-top:8px;font-weight:600;font-size:.88rem;color:var(--c,var(--gold))}
+.m-card.soon{opacity:.55;animation-name:rise-soon}
+.m-card.soon .go{color:var(--muted)}
+.tag{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px dashed var(--line);border-radius:999px;padding:2px 10px;color:var(--muted);margin-top:8px}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes rise-soon{to{opacity:.55;transform:none}}
+.bridge{margin-top:44px;padding:28px;border-radius:24px;background:linear-gradient(135deg,rgba(242,196,109,.16),rgba(164,111,214,.14));border:1px solid rgba(242,196,109,.35);display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.bridge h3{font-size:1.7rem}
+.bridge p{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-size:.98rem}
+.btn.gold{background:var(--gold);color:#2a1c06}
+.btn.gold:hover{background:var(--gold2)}
+.btn.line{border-color:var(--line);background:var(--card)}
+.btn.line:hover{background:var(--card2)}
+.btn[aria-pressed="true"]{border-color:var(--gold);background:rgba(242,196,109,.16)}
+.btn svg{width:18px;height:18px}
+
+/* layout das experiências */
+.exp{display:grid;gap:24px}
+@media(min-width:920px){.exp{grid-template-columns:1.15fr .85fr;align-items:start}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.panel h3{font-size:1.9rem;margin-bottom:4px}
+.panel .sub{color:var(--gold);font-weight:600;font-size:.92rem;margin-bottom:12px}
+.panel p{color:var(--muted);margin-bottom:12px}
+.panel ul{list-style:none;display:grid;gap:8px;margin:8px 0 12px}
+.panel li{display:flex;gap:10px;color:var(--muted)}
+.panel li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-top:.62em}
+.lbl{display:block;font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{font-size:.84rem;color:var(--muted);border-left:2px solid var(--line);padding-left:12px;margin-top:14px}
+
+/* cromoterapia */
+.stage{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:#0d0b1c;border:1px solid var(--line)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage .cap{position:absolute;bottom:14px;padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.45);font-weight:600;font-size:.88rem}
+.stage .cap.a{left:14px}.stage .cap.b{right:14px}
+.stage .cap[hidden]{display:none}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:.9rem}
+.sw i{width:26px;height:26px;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.sw[aria-pressed="true"]{border-color:var(--sw);background:color-mix(in srgb,var(--sw) 20%,transparent)}
+.sw[aria-pressed="true"]::after{content:"✓";font-size:.9rem}
+.cmp[hidden]{display:none}
+
+/* chakras */
+.body-map{position:relative;width:min(100%,340px);margin:0 auto;aspect-ratio:200/300}
+.body-map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.body-map .flow{position:absolute;left:30%;right:30%;bottom:22%;height:0;border-radius:50%;background:linear-gradient(0deg,transparent,rgba(255,236,190,.55),transparent);filter:blur(8px);opacity:0;pointer-events:none}
+.body-map.flowing .flow{animation:flow 2.4s ease-in-out}
+@keyframes flow{0%{height:0;opacity:0}20%{opacity:1}100%{height:75%;opacity:0}}
+.pt{position:absolute;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.pt b{width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--pc) 45%,#2a2340);border:2px solid var(--pc);display:grid;place-items:center;font-size:.72rem;font-weight:700;color:#fff;transition:transform .3s,box-shadow .4s,background .4s}
+.pt:hover b{transform:scale(1.15)}
+.pt.on b,.body-map.all .pt b{background:var(--pc);box-shadow:0 0 18px 6px color-mix(in srgb,var(--pc) 70%,transparent),0 0 46px 14px color-mix(in srgb,var(--pc) 30%,transparent)}
+.pt.on::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--pc);animation:ring 1.6s ease-out infinite}
+@keyframes ring{from{transform:scale(.7);opacity:.9}to{transform:scale(2.4);opacity:0}}
+.ck-list{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.ck-list button{min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:.84rem;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+.ck-list button i{width:12px;height:12px;border-radius:50%;background:var(--pc)}
+.ck-list button[aria-pressed="true"]{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 18%,transparent)}
+.journey{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px;justify-content:center}
+.journey .prog{font-size:.88rem;color:var(--muted);min-width:80px;text-align:center}
+.final{margin-top:16px;padding:18px;border-radius:16px;background:rgba(242,196,109,.12);border:1px solid rgba(242,196,109,.35);text-align:center}
+.final[hidden]{display:none}
+.final p{color:var(--ink);font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-style:italic;margin:0}
+.swatch-inline{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;background:var(--pc)}
+
+/* frequências */
+.wavebox{position:relative;border-radius:24px;border:1px solid var(--line);background:#0d0b1c;overflow:hidden}
+.wavebox canvas{display:block;width:100%;height:clamp(200px,34vw,320px)}
+.wave-info{display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px 16px;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted)}
+.wave-info b{color:var(--ink);font-weight:600}
+.ctl{display:grid;gap:4px;margin-top:12px}
+.ctl label{display:flex;justify-content:space-between;font-size:.88rem;font-weight:600}
+.ctl label output{color:var(--gold)}
+.ctl input[type=range]{width:100%}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1;min-width:96px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:.86rem}
+.seg button[aria-pressed="true"]{border-color:var(--gold);background:rgba(242,196,109,.16)}
+.lib{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+.lib button{min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.lib button small{display:block;font-weight:500;font-size:.7rem;color:var(--muted)}
+.lib button[aria-pressed="true"]{border-color:var(--gold);background:rgba(242,196,109,.16)}
+.known{margin-top:12px;padding:14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.known strong{display:block;color:var(--gold);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.known p{margin:0}
+.play{min-width:160px}
+
+/* rodapé */
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.86rem;text-align:center}
+footer p{max-width:46em;margin:0 auto 8px}
+footer a{color:var(--gold)}
+
+/* fada guia */
+#fairy{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.m-card{opacity:1;transform:none}.m-card.soon{opacity:.55}}
+html.still *{animation:none!important;transition:none!important}
+html.still .m-card{opacity:1;transform:none}html.still .m-card.soon{opacity:.55}
+.btn[hidden],.pill[hidden]{display:none}
+.btn.gold[aria-pressed="true"]{background:var(--gold);color:#2a1c06;border-color:var(--gold2);box-shadow:0 0 0 4px rgba(242,196,109,.25)}
+@media(max-width:700px){.top{position:relative}#motionBtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}#motionBtn{width:44px;padding:0;justify-content:center}.vol input{width:90px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<canvas id="fairy" aria-hidden="true"></canvas>
+
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="index.html#universo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Voltar ao site</a>
+    <div class="ctrls">
+      <button class="pill" id="sndBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9a4 4 0 0 1 0 6"/></svg><span>Ativar som</span></button>
+      <label class="vol" id="volBox" hidden>Volume <input id="vol" type="range" min="0" max="100" step="5" value="50"></label>
+      <button class="pill" id="motionBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>Pausar animações</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ===================== MENU ===================== -->
+<section class="view" id="v-menu" data-view="menu">
+  <div class="wrap">
+    <div class="hero">
+      <span class="eyebrow">Vanessa Alves · Massoterapia</span>
+      <h1 tabindex="-1">Universo do Bem-Estar</h1>
+      <p>Uma jornada sensorial pelo corpo, pelas cores e pelos sons.</p>
+    </div>
+    <nav class="menu-grid" aria-label="Áreas do Universo do Bem-Estar">
+      <a class="m-card" href="#cromoterapia" style="--c:#f0a35c;animation-delay:.05s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg></span><span><h3>Cromoterapia</h3><p>Luz e cores: escolha uma cor e veja o ambiente se transformar.</p><span class="go">Explorar →</span></span></a>
+      <a class="m-card" href="#chakras" style="--c:#b48be6;animation-delay:.15s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="4" r="2"/><circle cx="12" cy="9" r="1.6"/><circle cx="12" cy="13" r="1.6"/><circle cx="12" cy="17" r="1.6"/><circle cx="12" cy="21" r="1.6"/></svg></span><span><h3>Chakras</h3><p>Centros energéticos: um mapa luminoso do corpo, ponto a ponto.</p><span class="go">Explorar →</span></span></a>
+      <a class="m-card" href="#frequencias" style="--c:#7fb6f0;animation-delay:.25s"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0 2 3 2 3"/></svg></span><span><h3>Frequências</h3><p>Hertz e ondas sonoras: um laboratório para ver e ouvir o som.</p><span class="go">Explorar →</span></span></a>
+      <div class="m-card soon" style="--c:#9fd0a8;animation-delay:.35s" aria-label="Sons: instrumentos e paisagens sonoras. Em breve."><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 14a8 8 0 0 0 16 0z"/><path d="M12 4v4"/></svg></span><span><h3>Sons</h3><p>Tigelas, sinos e paisagens da natureza.</p><span class="tag">Em breve</span></span></div>
+      <div class="m-card soon" style="--c:#f2c46d;animation-delay:.45s" aria-label="Mandalas: geometria e proporções. Em breve."><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v18M3 12h18"/></svg></span><span><h3>Mandalas</h3><p>Geometria, proporções e criações únicas.</p><span class="tag">Em breve</span></span></div>
+      <div class="m-card soon" style="--c:#e79ac0;animation-delay:.55s" aria-label="Cimática: padrões produzidos por vibrações. Em breve."><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 12c4-4 14 4 18 0M12 3c-4 4 4 14 0 18"/></svg></span><span><h3>Cimática</h3><p>Padrões visuais formados por vibrações.</p><span class="tag">Em breve</span></span></div>
+    </nav>
+    <div class="bridge">
+      <div><h3>Quer sentir uma pausa de verdade?</h3><p>Nada substitui o toque. Agende seu horário com a Vanessa.</p></div>
+      <a class="btn gold" href="index.html#orcamento">Agendar meu horário</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CROMOTERAPIA ===================== -->
+<section class="view" id="v-cromo" data-view="cromoterapia" hidden>
+  <div class="wrap">
+    <a class="btn line back-menu" href="#menu">← Voltar ao Universo</a>
+    <div class="view-head">
+      <span class="eyebrow">Luz e cores</span>
+      <h2 tabindex="-1">Cromoterapia</h2>
+      <p class="lead">Escolha uma cor e observe o ambiente mudar. As associações apresentadas vêm de práticas populares e tradições culturais.</p>
+    </div>
+    <div class="exp">
+      <div>
+        <div class="stage" id="cStage" role="img" aria-label="Ambiente iluminado pela cor escolhida">
+          <canvas id="cCanvas"></canvas>
+          <span class="cap a" id="capA"></span><span class="cap b" id="capB" hidden></span>
+        </div>
+        <span class="lbl" id="lblA">Escolha uma cor</span>
+        <div class="swatches" id="swA" role="group" aria-labelledby="lblA"></div>
+        <div class="ctl"><label for="cInt">Intensidade visual <output id="cIntOut">70%</output></label><input id="cInt" type="range" min="20" max="100" step="5" value="70"></div>
+        <div class="row" style="margin-top:14px"><button class="btn line" id="cCmp" type="button" aria-pressed="false">Comparar duas cores</button></div>
+        <div class="cmp" id="cmpBox" hidden>
+          <span class="lbl" id="lblB">Comparar com</span>
+          <div class="swatches" id="swB" role="group" aria-labelledby="lblB"></div>
+        </div>
+      </div>
+      <div class="panel" id="cPanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CHAKRAS ===================== -->
+<section class="view" id="v-chakras" data-view="chakras" hidden>
+  <div class="wrap">
+    <a class="btn line back-menu" href="#menu">← Voltar ao Universo</a>
+    <div class="view-head">
+      <span class="eyebrow">Centros energéticos</span>
+      <h2 tabindex="-1">Chakras</h2>
+      <p class="lead">Na tradição indiana dos chakras, sete centros simbólicos são representados ao longo da coluna. Toque em um ponto ou faça a jornada guiada com a fada.</p>
+    </div>
+    <div class="exp">
+      <div>
+        <div class="body-map" id="bodyMap">
+          <svg viewBox="0 0 200 300" aria-hidden="true">
+            <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdb9ea" stop-opacity=".32"/><stop offset="1" stop-color="#f2c46d" stop-opacity=".18"/></linearGradient></defs>
+            <g fill="url(#bg)" stroke="#f2d9a6" stroke-opacity=".55" stroke-width="1.2">
+              <ellipse cx="100" cy="226" rx="90" ry="24"/>
+              <path d="M92 74L108 74C112 86 128 88 140 94C150 100 148 130 140 150C132 168 128 180 132 208L68 208C72 180 68 168 60 150C52 130 50 100 60 94C72 88 88 86 92 74Z"/>
+              <path d="M62 98C40 120 36 170 40 210C44 218 56 220 64 214C60 180 62 140 72 118Z"/>
+              <path d="M138 98C160 120 164 170 160 210C156 218 144 220 136 214C140 180 138 140 128 118Z"/>
+              <circle cx="100" cy="50" r="23"/>
+            </g>
+          </svg>
+          <div class="flow" aria-hidden="true"></div>
+        </div>
+        <div class="ck-list" id="ckList" role="group" aria-label="Escolha um chakra"></div>
+        <div class="journey">
+          <button class="btn gold" id="jStart" type="button">Jornada guiada com a fada</button>
+          <button class="btn line" id="jPause" type="button" hidden>Pausar</button>
+          <button class="btn line" id="jNext" type="button" hidden>Próximo</button>
+          <button class="btn line" id="jStop" type="button" hidden>Encerrar</button>
+          <span class="prog" id="jProg" aria-live="polite"></span>
+        </div>
+        <div class="final" id="ckFinal" hidden><p>Os sete pontos estão acesos. Respire fundo três vezes, solte os ombros e leve essa pausa para o seu dia.</p></div>
+      </div>
+      <div class="panel" id="ckPanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FREQUÊNCIAS ===================== -->
+<section class="view" id="v-freq" data-view="frequencias" hidden>
+  <div class="wrap">
+    <a class="btn line back-menu" href="#menu">← Voltar ao Universo</a>
+    <div class="view-head">
+      <span class="eyebrow">Hertz e ondas sonoras</span>
+      <h2 tabindex="-1">Laboratório de frequências</h2>
+      <p class="lead"><b>Hertz (Hz)</b> é a quantidade de ciclos por segundo de uma onda. No som, frequências menores soam mais graves e maiores soam mais agudas. Mexa nos controles e veja a onda mudar. O som só toca quando você apertar “Tocar”.</p>
+    </div>
+    <div class="exp">
+      <div>
+        <div class="wavebox">
+          <canvas id="wCanvas" role="img" aria-label="Desenho da onda sonora"></canvas>
+          <div class="wave-info" aria-live="polite">
+            <span>Frequência: <b id="iF">432 Hz</b></span>
+            <span>Percepção: <b id="iP">média</b></span>
+            <span>Período: <b id="iT">2,31 ms</b></span>
+            <span>Comprimento no ar: <b id="iL">≈ 0,79 m</b></span>
+          </div>
+        </div>
+        <div class="ctl"><label for="fHz">Frequência <output id="fHzOut">432 Hz</output></label><input id="fHz" type="range" min="0" max="1000" step="1"></div>
+        <div class="ctl"><label for="fAmp">Amplitude <output id="fAmpOut">60%</output></label><input id="fAmp" type="range" min="10" max="100" step="5" value="60"></div>
+        <span class="lbl">Tipo de onda</span>
+        <div class="seg" id="fType" role="group" aria-label="Tipo de onda">
+          <button type="button" data-t="sine" aria-pressed="true">Senoidal</button>
+          <button type="button" data-t="triangle" aria-pressed="false">Triangular</button>
+          <button type="button" data-t="square" aria-pressed="false">Quadrada</button>
+          <button type="button" data-t="sawtooth" aria-pressed="false">Dente de serra</button>
+        </div>
+        <div class="ctl"><label for="fVol">Volume do laboratório <output id="fVolOut">30%</output></label><input id="fVol" type="range" min="0" max="100" step="5" value="30"></div>
+        <div class="row" style="margin-top:16px"><button class="btn gold play" id="fPlay" type="button" aria-pressed="false">▶ Tocar</button><span class="note" style="margin:0;border:0;padding:0">Comece com volume baixo. Esc ou o botão param o som na hora.</span></div>
+      </div>
+      <div class="panel">
+        <h3>Frequências populares</h3>
+        <p>Valores muito citados em conteúdos de meditação. Toque em um para ver e, se quiser, ouvir.</p>
+        <div class="lib" id="fLib" role="group" aria-label="Frequências populares"></div>
+        <div id="fCard" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Os conteúdos sobre chakras, cromoterapia e associações vibracionais são educativos, culturais e simbólicos. Não substituem avaliação, diagnóstico ou tratamento profissional.</p>
+    <p><a href="index.html">Vanessa's Massoterapia</a> · Campinas, SP</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  /* =============== utilidades =============== */
+  const $ = id => document.getElementById(id);
+  const store = { get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch (e) {} } };
+  const TAU = Math.PI * 2, lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const hex2rgb = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16));
+  const rgba = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+  const html = document.documentElement;
+  const prefersReduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let motion = !prefersReduce;
+  const motionListeners = [];
+
+  /* =============== som (desligado até o clique) =============== */
+  const Sound = (() => {
+    let ac = null, fx = null, on = false, vol = parseFloat(store.get('vm-vol'));
+    if (!(vol >= 0 && vol <= 100)) vol = 50;
+    const level = () => (on ? vol / 100 * .25 : 0);
+    function ctx() {
+      if (!ac) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ac = new AC(); fx = ac.createGain(); fx.gain.value = 0; fx.connect(ac.destination); }
+      if (ac.state === 'suspended') ac.resume();
+      return ac;
+    }
+    let pad = null;
+    return {
+      get on() { return on; }, get vol() { return vol; }, ctx,
+      enable() { if (!ctx()) return false; on = true; fx.gain.setTargetAtTime(level(), ac.currentTime, .1); return true; },
+      disable() { on = false; this.stopPad(); if (ac) fx.gain.setTargetAtTime(0, ac.currentTime, .05); },
+      setVol(v) { vol = v; store.set('vm-vol', v); if (ac) fx.gain.setTargetAtTime(level(), ac.currentTime, .05); },
+      chime(f, v = .5, delay = 0) {
+        if (!on || !ac) return;
+        const t0 = ac.currentTime + delay;
+        for (const [m, k] of [[1, 1], [2.76, .28], [5.4, .08]]) {
+          const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f * m;
+          g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(.3 * v * k, t0 + .01); g.gain.exponentialRampToValueAtTime(.0001, t0 + 2.2);
+          o.connect(g); g.connect(fx); o.start(t0); o.stop(t0 + 2.3);
+        }
+      },
+      // paisagem sonora suave (acorde sustentado com entrada lenta)
+      pad(f) {
+        this.stopPad(); if (!on || !ac) return;
+        const g = ac.createGain(), lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900;
+        g.gain.setValueAtTime(0, ac.currentTime); g.gain.linearRampToValueAtTime(.09, ac.currentTime + 1.8);
+        const os = [1, 1.5, 2].map((m, i) => { const o = ac.createOscillator(); o.type = i ? 'sine' : 'triangle'; o.frequency.value = f * m; o.detune.value = (i - 1) * 4; o.connect(lp); o.start(); return o; });
+        lp.connect(g); g.connect(fx); pad = { g, os };
+      },
+      stopPad() {
+        if (!pad || !ac) { pad = null; return; }
+        const p = pad; pad = null; p.g.gain.setTargetAtTime(0, ac.currentTime, .35);
+        setTimeout(() => p.os.forEach(o => { try { o.stop(); } catch (e) {} }), 1800);
+      }
+    };
+  })();
+
+  const sndBtn = $('sndBtn'), volBox = $('volBox'), volIn = $('vol');
+  volIn.value = Sound.vol;
+  const syncSnd = () => { sndBtn.setAttribute('aria-pressed', String(Sound.on)); sndBtn.querySelector('span').textContent = Sound.on ? 'Som ligado' : 'Ativar som'; volBox.hidden = !Sound.on; };
+  sndBtn.addEventListener('click', () => { if (Sound.on) Sound.disable(); else { Sound.enable(); Sound.chime(880, .35); onSoundOn(); } syncSnd(); });
+  volIn.addEventListener('input', () => Sound.setVol(+volIn.value));
+  let onSoundOn = () => {};
+
+  /* =============== pausar animações =============== */
+  const motionBtn = $('motionBtn');
+  const setMotion = on => { motion = on; html.classList.toggle('still', !on); motionBtn.setAttribute('aria-pressed', String(!on)); motionBtn.querySelector('span').textContent = on ? 'Pausar animações' : 'Retomar animações'; motionListeners.forEach(f => f()); };
+  motionBtn.addEventListener('click', () => setMotion(!motion));
+  setMotion(motion);
+
+  /* =============== fada guia (mesmo desenho da abertura) =============== */
+  const Fairy = (() => {
+    const cv = $('fairy'); let ctx = null; try { ctx = cv.getContext('2d'); } catch (e) {}
+    if (!ctx) return { go() {}, color() {}, burst() {}, pulse() {}, circle() {}, redraw() {} };
+    const sprite = (r, g, b) => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, `rgba(${r},${g},${b},1)`); gr.addColorStop(.22, `rgba(${r},${g},${b},.5)`); gr.addColorStop(1, `rgba(${r},${g},${b},0)`); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); return c; };
+    const SPR = { gold: sprite(255, 214, 130), white: sprite(255, 247, 222) }, tint = {};
+    const tinted = c => tint[c] || (tint[c] = sprite(...c.split(',').map(Number)));
+    const WING = new Path2D();
+    WING.moveTo(0, 0); WING.bezierCurveTo(.25, -.55, .85, -.88, 1.05, -.56); WING.bezierCurveTo(1.2, -.3, .95, -.05, .55, .04); WING.bezierCurveTo(.35, .08, .15, .05, 0, 0); WING.closePath();
+    WING.moveTo(0, .02); WING.bezierCurveTo(.35, .1, .86, .18, .86, .5); WING.bezierCurveTo(.86, .79, .45, .8, .28, .56); WING.bezierCurveTo(.12, .38, .05, .2, 0, .02); WING.closePath();
+    const VEINS = [[.9, -.6], [1.0, -.22], [.62, .02], [.75, .42], [.4, .62]];
+    function wings(size, open, a) {
+      const sx = .1 + .9 * open;
+      for (const side of [1, -1]) {
+        ctx.save(); ctx.scale(side * size * sx, size);
+        const g = ctx.createRadialGradient(.15, -.05, 0, .25, 0, 1.15);
+        g.addColorStop(0, `rgba(255,244,206,${.52 * a})`); g.addColorStop(.5, `rgba(255,198,96,${.34 * a})`); g.addColorStop(1, `rgba(240,140,40,${.07 * a})`);
+        ctx.fillStyle = g; ctx.fill(WING);
+        ctx.lineWidth = 1.3 / size; ctx.strokeStyle = `rgba(255,230,160,${.85 * a})`; ctx.stroke(WING);
+        ctx.lineWidth = .7 / size; ctx.strokeStyle = `rgba(255,240,200,${.32 * a})`;
+        ctx.beginPath(); for (const v of VEINS) { ctx.moveTo(.02, .01); ctx.quadraticCurveTo(v[0] * .5, v[1] * .3, v[0], v[1]); } ctx.stroke();
+        ctx.restore();
+      }
+    }
+    function fairy(x, y, u, o) {
+      const a = o.alpha, t = o.t; if (a <= .01) return;
+      ctx.save(); ctx.translate(x, y); ctx.scale(o.dirX, 1);
+      ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = (.45 + o.glow * .5) * a;
+      const gs = u * (1.5 + o.glow * .8); ctx.drawImage(o.spr, -gs / 2, -u * .15 - gs / 2, gs, gs);
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+      ctx.save(); ctx.translate(0, -u * .21); wings(u * .4, o.flap, a); ctx.restore();
+      const L = Math.max(1, u * .012), gold = al => `rgba(255,222,150,${al * a})`;
+      const sw = Math.sin(t * 2.4) * .02, sw2 = Math.sin(t * 2.4 + 1) * .025;
+      ctx.fillStyle = `rgba(255,196,96,${.55 * a})`;
+      ctx.beginPath(); ctx.moveTo(-.03 * u, -.37 * u); ctx.bezierCurveTo(-.13 * u, -.38 * u, -.17 * u, -.24 * u, (-.15 + sw) * u, -.13 * u);
+      ctx.bezierCurveTo((-.13 + sw2) * u, -.05 * u, (-.06 + sw) * u, -.12 * u, -.05 * u, -.22 * u); ctx.bezierCurveTo(-.03 * u, -.28 * u, 0, -.32 * u, .045 * u, -.33 * u); ctx.closePath(); ctx.fill();
+      const w = i => Math.sin(t * 3 + i) * .012 * u;
+      const dg = ctx.createLinearGradient(0, -.12 * u, 0, .2 * u);
+      dg.addColorStop(0, `rgba(255,240,200,${.95 * a})`); dg.addColorStop(.6, `rgba(255,200,110,${.5 * a})`); dg.addColorStop(1, `rgba(255,170,70,${.15 * a})`);
+      ctx.fillStyle = dg; ctx.beginPath(); ctx.moveTo(-.022 * u, -.12 * u); ctx.bezierCurveTo(-.09 * u, -.06 * u, -.14 * u, .06 * u, -.16 * u, .16 * u + w(0));
+      ctx.quadraticCurveTo(-.1 * u, .2 * u + w(1), -.04 * u, .17 * u + w(2)); ctx.quadraticCurveTo(0, .21 * u + w(3), .045 * u, .17 * u + w(4)); ctx.quadraticCurveTo(.1 * u, .2 * u + w(5), .16 * u, .15 * u + w(6));
+      ctx.bezierCurveTo(.14 * u, .06 * u, .09 * u, -.06 * u, .022 * u, -.12 * u); ctx.closePath(); ctx.fill(); ctx.strokeStyle = gold(.7); ctx.lineWidth = L; ctx.stroke();
+      ctx.strokeStyle = gold(.55); ctx.lineWidth = L * 1.3; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-.02 * u, .16 * u); ctx.quadraticCurveTo(-.03 * u, .23 * u, -.06 * u, .29 * u); ctx.moveTo(.025 * u, .16 * u); ctx.quadraticCurveTo(.04 * u, .22 * u, .075 * u, .26 * u); ctx.stroke();
+      ctx.fillStyle = `rgba(255,236,196,${.95 * a})`; ctx.beginPath(); ctx.moveTo(-.034 * u, -.26 * u); ctx.lineTo(.034 * u, -.26 * u);
+      ctx.quadraticCurveTo(.03 * u, -.16 * u, .021 * u, -.11 * u); ctx.lineTo(-.021 * u, -.11 * u); ctx.quadraticCurveTo(-.03 * u, -.16 * u, -.034 * u, -.26 * u); ctx.fill(); ctx.strokeStyle = gold(.9); ctx.lineWidth = L; ctx.stroke();
+      const arm = (side, reach) => {
+        const sx = side * .034 * u, sy = -.25 * u; let hx = side * .065 * u, hy = -.1 * u;
+        if (reach > 0) { hx = lerp(hx, side * .2 * u, reach); hy = lerp(hy, -.27 * u, reach); }
+        ctx.strokeStyle = gold(.92); ctx.lineWidth = L * 1.25; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo((sx + hx) / 2 + side * .03 * u, (sy + hy) / 2 + .025 * u, hx, hy); ctx.stroke(); return [hx, hy];
+      };
+      const hl = arm(-1, o.reach * .4), hr = arm(1, o.reach);
+      const hg = ctx.createRadialGradient(-.01 * u, -.345 * u, 0, 0, -.33 * u, .05 * u); hg.addColorStop(0, `rgba(255,250,236,${a})`); hg.addColorStop(1, `rgba(255,214,150,${.95 * a})`);
+      ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(0, -.33 * u, .046 * u, 0, TAU); ctx.fill();
+      ctx.globalCompositeOperation = 'lighter';
+      for (const h of [hl, hr]) { ctx.globalAlpha = .8 * a; ctx.drawImage(SPR.white, h[0] - u * .05, h[1] - u * .05, u * .1, u * .1); }
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.restore();
+      return [x + hr[0] * o.dirX, y + hr[1]];
+    }
+
+    let W = 0, H = 0, dpr = 1, x = -100, y = 200, alpha = 0, target = null, color = [255, 214, 130], parts = [], t = 0, last = 0, raf = 0;
+    let reach = 0, reachT = 0, pulseHz = 0, pulseAmp = 0, circleT = 0, dirX = 1, hand = [0, 0];
+    const resize = () => { W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    addEventListener('resize', () => { resize(); if (!motion) frame(performance.now(), true); }); resize();
+    const size = () => clamp(Math.min(W, H) * .2, 70, 120);
+    function targetPos() {
+      if (!target) return null;
+      const r = target.el.getBoundingClientRect();
+      if (!r.width) return null;
+      return [r.left + r.width * target.fx, r.top + r.height * target.fy, r.bottom > 40 && r.top < H - 40];
+    }
+    function emit(px, py, o = {}) { if (parts.length > (W < 700 ? 90 : 180)) parts.shift(); parts.push({ x: px, y: py, vx: o.vx || 0, vy: o.vy || 0, life: 0, ttl: o.ttl || 1.2, s: o.s || 10 }); }
+    function frame(now, once) {
+      const dt = once ? 0 : Math.min(.05, last ? (now - last) / 1000 : .016); last = now; t += dt;
+      const u = size(), tp = targetPos();
+      if (tp) {
+        let tx = tp[0], ty = tp[1];
+        if (circleT > 0) { const k = 1 - circleT / 2.4; tx += Math.cos(k * TAU * 1.5) * u * .9; ty += Math.sin(k * TAU * 1.5) * u * .5; circleT = Math.max(0, circleT - dt); }
+        const k = once ? 1 : Math.min(1, dt * 2.4);
+        if (x < -50 || once) { x = once ? tx : (tx < W / 2 ? -60 : W + 60); y = once ? ty : ty; }
+        const nx = lerp(x, tx, k); if (Math.abs(nx - x) > .4) dirX = nx < x ? -1 : 1; x = nx; y = lerp(y, ty + (motion ? Math.sin(t * 2.2) * 6 : 0), k);
+      }
+      alpha = once ? (tp && tp[2] ? 1 : 0) : lerp(alpha, tp && tp[2] ? 1 : 0, Math.min(1, dt * 3));
+      reach = lerp(reach, reachT > 0 ? 1 : 0, once ? 1 : Math.min(1, dt * 6)); reachT = Math.max(0, reachT - dt);
+      const glow = pulseHz ? pulseAmp * (.5 + .5 * Math.sin(t * TAU * pulseHz)) : 0;
+      if (motion && alpha > .3 && Math.random() < .5) emit(x + (Math.random() - .5) * u * .3, y + u * .1, { vx: (Math.random() - .5) * 16, vy: 14 + Math.random() * 16, ttl: 1.1, s: 6 + Math.random() * 8 });
+      ctx.clearRect(0, 0, W, H);
+      const spr = tinted(color.join(','));
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i]; p.life += dt; if (p.life > p.ttl) { parts.splice(i, 1); continue; }
+        p.vx *= .985; p.vy *= .985; p.x += p.vx * dt; p.y += p.vy * dt;
+        ctx.globalAlpha = Math.sin(Math.PI * p.life / p.ttl) * .9; ctx.drawImage(spr, p.x - p.s, p.y - p.s, p.s * 2, p.s * 2);
+      }
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+      if (alpha > .01) hand = fairy(x, y, u, { alpha: alpha * .95, t, flap: motion ? .5 + .5 * Math.sin(t * 9) : .8, reach, glow, dirX, spr }) || hand;
+      if (!once && motion) raf = requestAnimationFrame(frame);
+    }
+    const start = () => { cancelAnimationFrame(raf); last = 0; if (motion) raf = requestAnimationFrame(frame); else { parts = []; frame(performance.now(), true); } };
+    motionListeners.push(start);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); else start(); });
+    addEventListener('scroll', () => { if (!motion) frame(performance.now(), true); }, { passive: true });
+    return {
+      go(el, fx = .5, fy = .5) { target = el ? { el, fx, fy } : null; if (!motion) frame(performance.now(), true); },
+      color(c) { color = c; },
+      // gesto: estende a mão e solta partículas em direção a (px,py)
+      burst(px, py, n = 26) {
+        reachT = .9; if (!motion) return;
+        setTimeout(() => { for (let i = 0; i < n; i++) { const a = Math.random() * TAU, sp = 30 + Math.random() * 60; const dx = (px == null ? 0 : px - hand[0]), dy = (py == null ? 0 : py - hand[1]);
+          emit(hand[0], hand[1], { vx: dx * 1.1 + Math.cos(a) * sp, vy: dy * 1.1 + Math.sin(a) * sp, ttl: 1 + Math.random() * .6, s: 6 + Math.random() * 10 }); } }, 180);
+      },
+      pulse(hz, amp) { pulseHz = hz; pulseAmp = amp; },
+      circle() { if (motion) circleT = 2.4; },
+      start
+    };
+  })();
+
+  /* =============== roteador de vistas =============== */
+  const views = [...document.querySelectorAll('.view')];
+  const enter = {}, leave = {};
+  let current = null;
+  function route() {
+    const key = (location.hash || '#menu').slice(1);
+    const v = views.find(x => x.dataset.view === key) || views[0];
+    if (current && current !== v) { const f = leave[current.dataset.view]; f && f(); }
+    views.forEach(x => { x.hidden = x !== v; });
+    const first = current === null; current = v;
+    if (!first) { scrollTo(0, 0); const h = v.querySelector('h1,h2'); h && h.focus({ preventScroll: true }); }
+    document.title = (v.dataset.view === 'menu' ? '' : v.querySelector('h2').textContent + ' · ') + 'Universo do Bem-Estar · Vanessa\'s Massoterapia';
+    const f = enter[v.dataset.view]; f && f();
+  }
+  addEventListener('hashchange', route);
+  enter.menu = () => { Fairy.color([255, 214, 130]); Fairy.pulse(0, 0); Fairy.go(document.querySelector('.hero h1'), innerWidth < 700 ? .88 : .96, -.25); };
+
+  /* =============== CROMOTERAPIA =============== */
+  const COLORS = [
+    { id: 'vermelho', nome: 'Vermelho', hex: '#e0493f', assoc: 'Vitalidade e energia', f: 130.81,
+      txt: 'Em práticas populares de cromoterapia, o vermelho é relacionado à vitalidade e à energia. É uma cor quente, que chama a atenção e costuma ser ligada a movimento e calor.',
+      try: 'Observe a cor por alguns instantes e perceba os pés firmes no chão.' },
+    { id: 'laranja', nome: 'Laranja', hex: '#f08a3c', assoc: 'Criatividade e entusiasmo', f: 146.83,
+      txt: 'Em práticas populares de cromoterapia, o laranja é relacionado à criatividade e ao entusiasmo. Combina o calor do vermelho com a leveza do amarelo.',
+      try: 'Pense em algo que você gosta de criar, cozinhar ou inventar.' },
+    { id: 'amarelo', nome: 'Amarelo', hex: '#f2cf4a', assoc: 'Alegria e disposição', f: 164.81,
+      txt: 'Em práticas populares de cromoterapia, o amarelo é relacionado à alegria e à disposição. É a cor que muitas culturas associam à luz do sol.',
+      try: 'Endireite a postura e respire fundo pelo abdômen.' },
+    { id: 'verde', nome: 'Verde', hex: '#5fb57a', assoc: 'Equilíbrio e renovação', f: 196,
+      txt: 'Em práticas populares de cromoterapia, o verde é relacionado ao equilíbrio e à renovação. É a cor da natureza e de muitos espaços pensados para o descanso.',
+      try: 'Imagine um lugar com árvores e sinta o ar entrar devagar.' },
+    { id: 'azul', nome: 'Azul', hex: '#4f8fe0', assoc: 'Tranquilidade e serenidade', f: 220,
+      txt: 'Em práticas populares de cromoterapia, o azul é relacionado à tranquilidade e à serenidade. É uma cor fria, frequentemente usada em ambientes de calma.',
+      try: 'Solte os ombros e deixe a expiração ficar mais longa que a inspiração.' },
+    { id: 'indigo', nome: 'Índigo', hex: '#5b5fc7', assoc: 'Introspecção e percepção', f: 246.94,
+      txt: 'Em práticas populares de cromoterapia, o índigo é relacionado à introspecção e à percepção. Fica entre o azul profundo e o violeta.',
+      try: 'Feche os olhos por três respirações e apenas observe.' },
+    { id: 'violeta', nome: 'Violeta', hex: '#a46fd6', assoc: 'Espiritualidade e contemplação', f: 293.66,
+      txt: 'Em práticas populares de cromoterapia, o violeta é relacionado à espiritualidade e à contemplação. Em várias tradições, é uma cor ligada ao recolhimento.',
+      try: 'Faça um minuto de silêncio, do jeito que fizer sentido para você.' },
+  ];
+  COLORS.forEach(c => { c.rgb = hex2rgb(c.hex); });
+  const cv = $('cCanvas'), cx2 = cv.getContext('2d');
+  let cA = COLORS[4], cB = COLORS[3], cmp = false, intensity = .7, curA = [40, 40, 70], curB = [40, 40, 70], cRaf = 0, cT = 0, cLast = 0, cOn = false;
+  const ORBS = Array.from({ length: 9 }, (_, i) => ({ x: Math.random(), y: Math.random(), r: .18 + Math.random() * .25, sx: (Math.random() - .5) * .03, sy: (Math.random() - .5) * .03, ph: i }));
+  function makeSw(boxId, slot) {
+    const box = $(boxId);
+    COLORS.forEach(c => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'sw'; b.style.setProperty('--sw', c.hex); b.dataset.id = c.id;
+      b.innerHTML = `<i aria-hidden="true"></i>${c.nome}`; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', () => pickColor(c, slot)); box.appendChild(b);
+    });
+  }
+  makeSw('swA', 'a'); makeSw('swB', 'b');
+  function syncSw() {
+    document.querySelectorAll('#swA .sw').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === cA.id)));
+    document.querySelectorAll('#swB .sw').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === cB.id)));
+    $('capA').textContent = cA.nome; $('capB').textContent = cB.nome; $('capB').hidden = !cmp;
+    $('cStage').setAttribute('aria-label', cmp ? `Ambiente dividido: ${cA.nome} à esquerda e ${cB.nome} à direita` : `Ambiente iluminado em ${cA.nome.toLowerCase()}`);
+  }
+  function panelFor(c, d) {
+    return `<h3><span class="swatch-inline" style="--pc:${c.hex}"></span>${c.nome}</h3><p class="sub">${c.assoc}</p><p>${c.txt}</p>
+      <span class="lbl">Experimente</span><p>${c.try}</p>` + (d ? `<span class="lbl">Comparando com ${d.nome.toLowerCase()}</span><p>${d.txt}</p>` : '') +
+      `<p class="note">Essas associações são culturais e simbólicas. As cores não tratam doenças nem substituem cuidado profissional.</p>`;
+  }
+  function pickColor(c, slot) {
+    if (slot === 'b') cB = c; else cA = c;
+    syncSw();
+    $('cPanel').style.setProperty('--accent', cA.hex);
+    $('cPanel').innerHTML = panelFor(cA, cmp ? cB : null);
+    Fairy.color(c.rgb);
+    const r = cv.getBoundingClientRect(); Fairy.burst(r.left + r.width * (cmp && slot === 'b' ? .75 : cmp ? .25 : .5), r.top + r.height * .5);
+    Sound.pad(c.f); Sound.chime(c.f * 4, .25);
+    if (!motion) drawStage(0);
+  }
+  $('cInt').addEventListener('input', e => { intensity = e.target.value / 100; $('cIntOut').textContent = e.target.value + '%'; if (!motion) drawStage(0); });
+  $('cCmp').addEventListener('click', () => { cmp = !cmp; $('cCmp').setAttribute('aria-pressed', String(cmp)); $('cmpBox').hidden = !cmp; pickColor(cA, 'a'); });
+  function drawStage(dt) {
+    const W = cv.clientWidth, H = cv.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
+    if (cv.width !== Math.round(W * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
+    cx2.setTransform(d, 0, 0, d, 0, 0); cT += dt;
+    const k = motion ? Math.min(1, dt * 1.6) : 1;
+    curA = curA.map((v, i) => lerp(v, cA.rgb[i], k)); curB = curB.map((v, i) => lerp(v, (cmp ? cB : cA).rgb[i], k));
+    cx2.fillStyle = '#0b0a18'; cx2.fillRect(0, 0, W, H);
+    const half = (col, x0, x1) => {
+      cx2.save(); cx2.beginPath(); cx2.rect(x0, 0, x1 - x0, H); cx2.clip();
+      const bg = cx2.createRadialGradient((x0 + x1) / 2, H * .45, 0, (x0 + x1) / 2, H * .45, Math.max(W, H) * .8);
+      bg.addColorStop(0, rgba(col, .55 * intensity)); bg.addColorStop(1, rgba(col.map(v => v * .15), 1)); cx2.fillStyle = bg; cx2.fillRect(x0, 0, x1 - x0, H);
+      cx2.globalCompositeOperation = 'lighter';
+      for (const o of ORBS) {
+        const ox = x0 + (((o.x + Math.sin(cT * .2 + o.ph) * .06) % 1 + 1) % 1) * (x1 - x0), oy = ((o.y + Math.cos(cT * .17 + o.ph) * .06) % 1 + 1) % 1 * H, r = o.r * Math.min(W, H) * (1 + .08 * Math.sin(cT * .6 + o.ph));
+        const g = cx2.createRadialGradient(ox, oy, 0, ox, oy, r); g.addColorStop(0, rgba(col.map(v => Math.min(255, v + 40)), .35 * intensity)); g.addColorStop(1, rgba(col, 0));
+        cx2.fillStyle = g; cx2.fillRect(ox - r, oy - r, r * 2, r * 2);
+      }
+      cx2.restore();
+    };
+    if (cmp) { half(curA, 0, W / 2); half(curB, W / 2, W); cx2.fillStyle = 'rgba(255,255,255,.5)'; cx2.fillRect(W / 2 - 1, 0, 2, H); }
+    else half(curA, 0, W);
+  }
+  function cLoop(now) { if (!cOn) return; const dt = Math.min(.05, cLast ? (now - cLast) / 1000 : .016); cLast = now; drawStage(dt); if (motion) cRaf = requestAnimationFrame(cLoop); }
+  const cStart = () => { cancelAnimationFrame(cRaf); cLast = 0; if (motion) cRaf = requestAnimationFrame(cLoop); else drawStage(0); };
+  motionListeners.push(() => { if (cOn) cStart(); });
+  addEventListener('resize', () => { if (cOn && !motion) drawStage(0); });
+  enter.cromoterapia = () => { cOn = true; syncSw(); $('cPanel').style.setProperty('--accent', cA.hex); $('cPanel').innerHTML = panelFor(cA, cmp ? cB : null); Fairy.color(cA.rgb); Fairy.pulse(0, 0); Fairy.go(cv, .82, .2); cStart(); Sound.pad(cA.f); };
+  leave.cromoterapia = () => { cOn = false; cancelAnimationFrame(cRaf); Sound.stopPad(); };
+
+  /* =============== CHAKRAS =============== */
+  const CHAKRAS = [
+    { n: 1, nome: 'Muladhara', pt: 'Chakra raiz', hex: '#e0493f', cor: 'Vermelho', loc: 'Base da coluna', y: 204, f: 196,
+      temas: 'segurança, estabilidade e conexão com a terra', som: 'batida grave e suave',
+      cuidado: ['Caminhar com calma, sentindo os pés no chão', 'Manter horários regulares de sono e refeição', 'Respirar devagar, sentado com a coluna apoiada'] },
+    { n: 2, nome: 'Svadhisthana', pt: 'Chakra sacral', hex: '#f08a3c', cor: 'Laranja', loc: 'Baixo ventre', y: 180, f: 220,
+      temas: 'criatividade, prazer, emoções e expressão', som: 'sinos líquidos e suaves',
+      cuidado: ['Dançar ou se movimentar livremente por alguns minutos', 'Dedicar um tempo a uma atividade criativa', 'Beber água ao longo do dia'] },
+    { n: 3, nome: 'Manipura', pt: 'Plexo solar', hex: '#f2cf4a', cor: 'Amarelo', loc: 'Abdômen superior', y: 152, f: 261.63,
+      temas: 'confiança, autoestima e força de vontade', som: 'ressonância cristalina',
+      cuidado: ['Praticar respiração abdominal', 'Cumprir uma pequena meta do dia e reconhecê-la', 'Tomar um pouco de sol, com proteção'] },
+    { n: 4, nome: 'Anahata', pt: 'Chakra cardíaco', hex: '#5fb57a', cor: 'Verde', loc: 'Centro do peito', y: 120, f: 293.66,
+      temas: 'amor, compaixão, acolhimento e equilíbrio emocional', som: 'sino delicado e sons naturais',
+      cuidado: ['Alongar o peito, abrindo os braços', 'Anotar três coisas pelas quais você é grato', 'Passar um tempo com quem você gosta'] },
+    { n: 5, nome: 'Vishuddha', pt: 'Chakra laríngeo', hex: '#4f8fe0', cor: 'Azul', loc: 'Garganta', y: 88, f: 329.63,
+      temas: 'comunicação, expressão e autenticidade', som: 'ressonância aérea',
+      cuidado: ['Cantar ou ler em voz alta', 'Conversar com calma sobre algo importante', 'Relaxar o pescoço com movimentos lentos'] },
+    { n: 6, nome: 'Ajna', pt: 'Terceiro olho', hex: '#5b5fc7', cor: 'Índigo', loc: 'Entre as sobrancelhas', y: 50, f: 392,
+      temas: 'intuição, percepção e autoconhecimento', som: 'ambiente suave e contemplativo',
+      cuidado: ['Fazer uma pausa das telas', 'Meditar alguns minutos com atenção na respiração', 'Escrever o que você está sentindo'] },
+    { n: 7, nome: 'Sahasrara', pt: 'Chakra coronário', hex: '#a46fd6', cor: 'Violeta ou branco, conforme a tradição', loc: 'Topo da cabeça', y: 24, f: 440,
+      temas: 'espiritualidade, consciência e conexão', som: 'sinos etéreos e ressonância suave',
+      cuidado: ['Reservar um momento de silêncio', 'Contemplar o céu ou a natureza', 'Praticar oração ou meditação, conforme a sua crença'] },
+  ];
+  const map = $('bodyMap'), list = $('ckList');
+  let ckSel = null, journey = null;
+  CHAKRAS.forEach(c => {
+    const p = document.createElement('button'); p.type = 'button'; p.className = 'pt'; p.style.setProperty('--pc', c.hex); p.style.top = (c.y / 300 * 100) + '%';
+    p.setAttribute('aria-label', `${c.n}. ${c.nome}, ${c.pt}`); p.innerHTML = `<b aria-hidden="true">${c.n}</b>`; p.addEventListener('click', () => pickChakra(c, true));
+    map.appendChild(p); c.el = p;
+    const l = document.createElement('button'); l.type = 'button'; l.style.setProperty('--pc', c.hex); l.setAttribute('aria-pressed', 'false');
+    l.innerHTML = `<i aria-hidden="true"></i>${c.n}. ${c.pt.replace('Chakra ', '')}`; l.addEventListener('click', () => pickChakra(c, true)); list.appendChild(l); c.li = l;
+  });
+  function pickChakra(c, byUser) {
+    if (byUser && journey) stopJourney();
+    ckSel = c; map.classList.remove('all'); $('ckFinal').hidden = true;
+    CHAKRAS.forEach(x => { x.el.classList.toggle('on', x === c); x.li.setAttribute('aria-pressed', String(x === c)); });
+    map.classList.remove('flowing'); void map.offsetWidth; map.classList.add('flowing');
+    const pn = $('ckPanel'); pn.style.setProperty('--accent', c.hex);
+    pn.innerHTML = `<h3>${c.n}. ${c.nome}</h3><p class="sub">${c.pt}</p>
+      <p>Na tradição dos chakras, esta região é associada a ${c.temas}.</p>
+      <ul><li><span><b>Cor tradicional:</b> <span class="swatch-inline" style="--pc:${c.hex}"></span>${c.cor}</span></li><li><span><b>Localização simbólica:</b> ${c.loc}</span></li><li><span><b>Proposta sonora:</b> ${c.som}</span></li></ul>
+      <span class="lbl">Autocuidado inspirado no tema</span><ul>${c.cuidado.map(x => `<li>${x}</li>`).join('')}</ul>
+      <p class="note">A animação é uma representação artística e simbólica. Não indica ativação fisiológica dos chakras.</p>`;
+    const r = c.el.getBoundingClientRect(), side = innerWidth < 700 ? .5 : 1;
+    Fairy.color(hex2rgb(c.hex)); Fairy.go(c.el, 1 + 2.4 * side, -.6); setTimeout(() => { const rr = c.el.getBoundingClientRect(); Fairy.burst(rr.left + rr.width / 2, rr.top + rr.height / 2, 30); }, motion ? 700 : 0);
+    Sound.chime(c.f, .45); if (c.n === 1) Sound.chime(c.f / 2, .35, .05);
+  }
+  // jornada guiada
+  const jStart = $('jStart'), jPause = $('jPause'), jNext = $('jNext'), jStop = $('jStop'), jProg = $('jProg');
+  const STEP = 6500;
+  function showJ(on) { jStart.hidden = on; jPause.hidden = jNext.hidden = jStop.hidden = !on; }
+  function jGo(i) {
+    clearTimeout(journey.timer); journey.i = i;
+    if (i >= CHAKRAS.length) return finishJourney();
+    pickChakra(CHAKRAS[i], false); jProg.textContent = `${i + 1} de 7`;
+    if (!journey.paused) journey.timer = setTimeout(() => jGo(i + 1), STEP);
+  }
+  function startJourney() { journey = { i: 0, paused: false, timer: 0 }; showJ(true); jPause.textContent = 'Pausar'; jGo(0); jPause.focus(); }
+  function stopJourney() { if (!journey) return; clearTimeout(journey.timer); journey = null; showJ(false); jProg.textContent = ''; jStart.focus(); }
+  function finishJourney() {
+    clearTimeout(journey.timer); journey = null; showJ(false); jProg.textContent = '';
+    CHAKRAS.forEach(x => { x.el.classList.remove('on'); x.li.setAttribute('aria-pressed', 'false'); });
+    map.classList.add('all'); map.classList.remove('flowing'); void map.offsetWidth; map.classList.add('flowing');
+    $('ckFinal').hidden = false; Fairy.color([255, 214, 130]); Fairy.go(map, .5, .35); Fairy.circle();
+    [440, 392, 329.63, 293.66, 261.63, 220, 196].reverse().forEach((f, i) => Sound.chime(f, .3, i * .18));
+    jStart.focus();
+  }
+  jStart.addEventListener('click', startJourney);
+  jStop.addEventListener('click', stopJourney);
+  jNext.addEventListener('click', () => journey && jGo(journey.i + 1));
+  jPause.addEventListener('click', () => {
+    if (!journey) return; journey.paused = !journey.paused; jPause.textContent = journey.paused ? 'Continuar' : 'Pausar';
+    clearTimeout(journey.timer); if (!journey.paused) journey.timer = setTimeout(() => jGo(journey.i + 1), STEP);
+  });
+  enter.chakras = () => { Fairy.pulse(0, 0); if (ckSel) pickChakra(ckSel, false); else { $('ckPanel').innerHTML = '<h3>Toque em um ponto</h3><p>Escolha um dos sete pontos na silhueta ou na lista, ou comece a jornada guiada. A fada mostra o caminho.</p><p class="note">Conteúdo educativo e simbólico, baseado na representação tradicional dos chakras.</p>'; Fairy.color([255, 214, 130]); Fairy.go(map, 1.05, .1); } };
+  leave.chakras = () => stopJourney();
+
+  /* =============== FREQUÊNCIAS =============== */
+  const FMIN = 40, FMAX = 1500;
+  const s2f = v => Math.round(FMIN * Math.pow(FMAX / FMIN, v / 1000));
+  const f2s = f => Math.round(Math.log(f / FMIN) / Math.log(FMAX / FMIN) * 1000);
+  const LIB = [
+    { f: 174, ctx: 'Aparece em listas de “frequências de cura” na internet, como uma das mais graves da chamada escala Solfeggio moderna.' },
+    { f: 285, ctx: 'Associada popularmente a práticas de bem-estar em vídeos e playlists de meditação.' },
+    { f: 396, ctx: 'Faz parte da chamada escala Solfeggio, popularizada em livros e vídeos de meditação a partir dos anos 1990.' },
+    { f: 432, ctx: 'É uma afinação alternativa: algumas pessoas afinam a nota Lá em 432 Hz em vez do padrão de 440 Hz. A diferença é pequena, cerca de um terço de semitom.' },
+    { f: 528, ctx: 'Conhecida em conteúdos de meditação e na chamada escala Solfeggio, às vezes chamada de “frequência do amor”.' },
+    { f: 639, ctx: 'Associada popularmente à conexão e aos relacionamentos em conteúdos de meditação sonora.' },
+    { f: 741, ctx: 'Associada popularmente à expressão em listas de frequências Solfeggio.' },
+    { f: 852, ctx: 'Associada popularmente à introspecção em playlists de meditação.' },
+  ];
+  const KNOWN = {
+    432: 'Não há evidência científica de que 432 Hz soe “mais natural” ou faça bem ao corpo em comparação com 440 Hz. A preferência é pessoal.',
+    528: 'Alegações de que 528 Hz regenera células ou repara o DNA não têm comprovação científica.',
+  };
+  const KNOWN_ALL = 'Ouvir sons agradáveis em volume confortável pode ajudar algumas pessoas a relaxar, como qualquer música calma. Não há evidência de que uma frequência isolada trate doenças, ative chakras ou tenha efeito terapêutico específico.';
+  const perc = f => f < 120 ? 'muito grave' : f < 300 ? 'grave' : f < 700 ? 'média' : 'média-aguda';
+  const fmt = (n, d) => n.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  let fHz = 432, fAmp = .6, fType = 'sine', fVol = .3, playing = false, osc = null, gain = null, wRaf = 0, wPh = 0, wLast = 0, fOn = false;
+  const TYPEK = { sine: 1, triangle: .9, square: .35, sawtooth: .4 };
+  const labLevel = () => fVol * fAmp * .2 * TYPEK[fType];
+  function setHz(f, fromSlider) {
+    fHz = clamp(Math.round(f), FMIN, FMAX); if (!fromSlider) $('fHz').value = f2s(fHz);
+    $('fHzOut').textContent = fHz + ' Hz'; $('iF').textContent = fHz + ' Hz'; $('iP').textContent = perc(fHz);
+    $('iT').textContent = fmt(1000 / fHz, 2) + ' ms'; $('iL').textContent = '≈ ' + fmt(343 / fHz, 2) + ' m';
+    $('fHz').setAttribute('aria-valuetext', fHz + ' hertz');
+    document.querySelectorAll('#fLib button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.f === fHz)));
+    if (osc) osc.frequency.setTargetAtTime(fHz, osc.context.currentTime, .03);
+    Fairy.pulse(playing ? Math.min(3, fHz / 200) : 0, playing ? fAmp : 0);
+    if (!motion) drawWave(0);
+  }
+  function startTone() {
+    const ac = Sound.ctx(); if (!ac) return;
+    osc = ac.createOscillator(); gain = ac.createGain(); osc.type = fType; osc.frequency.value = fHz;
+    gain.gain.setValueAtTime(0, ac.currentTime); gain.gain.linearRampToValueAtTime(labLevel(), ac.currentTime + .08);
+    osc.connect(gain); gain.connect(ac.destination); osc.start();
+    playing = true; $('fPlay').textContent = '■ Parar'; $('fPlay').setAttribute('aria-pressed', 'true');
+    Fairy.pulse(Math.min(3, fHz / 200), fAmp); const r = $('wCanvas').getBoundingClientRect(); Fairy.burst(r.left + r.width * .5, r.top + r.height * .5, 20);
+  }
+  function stopTone() {
+    if (osc && gain) { const o = osc, g = gain, t = o.context.currentTime; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + .06); o.stop(t + .08); }
+    osc = gain = null; playing = false; $('fPlay').textContent = '▶ Tocar'; $('fPlay').setAttribute('aria-pressed', 'false'); Fairy.pulse(0, 0);
+  }
+  const updGain = () => { if (gain) gain.gain.setTargetAtTime(labLevel(), gain.context.currentTime, .03); };
+  $('fPlay').addEventListener('click', () => (playing ? stopTone() : startTone()));
+  $('fHz').addEventListener('input', e => setHz(s2f(+e.target.value), true));
+  $('fAmp').addEventListener('input', e => { fAmp = e.target.value / 100; $('fAmpOut').textContent = e.target.value + '%'; updGain(); if (playing) Fairy.pulse(Math.min(3, fHz / 200), fAmp); if (!motion) drawWave(0); });
+  $('fVol').addEventListener('input', e => { fVol = e.target.value / 100; $('fVolOut').textContent = e.target.value + '%'; updGain(); });
+  document.querySelectorAll('#fType button').forEach(b => b.addEventListener('click', () => {
+    fType = b.dataset.t; document.querySelectorAll('#fType button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    if (osc) osc.type = fType; updGain(); if (!motion) drawWave(0);
+  }));
+  LIB.forEach(it => {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.f = it.f; b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = `${it.f}<small>Hz</small>`; b.setAttribute('aria-label', it.f + ' hertz');
+    b.addEventListener('click', () => {
+      setHz(it.f);
+      $('fCard').innerHTML = `<h3 style="margin-top:16px">${it.f} Hz</h3><p class="sub">Percepção: som ${perc(it.f)} · período de ${fmt(1000 / it.f, 2)} ms</p><p>${it.ctx}</p>
+        <div class="known"><strong>O que se sabe</strong><p>${KNOWN[it.f] ? KNOWN[it.f] + ' ' : ''}${KNOWN_ALL}</p></div>
+        <div class="row" style="margin-top:12px"><button class="btn line" type="button" id="libPlay">${playing ? 'Tocando no laboratório' : '▶ Ouvir ' + it.f + ' Hz'}</button></div>`;
+      const lp = $('libPlay'); lp.addEventListener('click', () => { if (!playing) startTone(); lp.textContent = 'Tocando no laboratório'; });
+    });
+    $('fLib').appendChild(b);
+  });
+  function sample(type, ph) {
+    const x = ph - Math.floor(ph);
+    if (type === 'sine') return Math.sin(x * TAU);
+    if (type === 'triangle') return 1 - 4 * Math.abs(x - .5);
+    if (type === 'square') return x < .5 ? 1 : -1;
+    return 2 * x - 1;
+  }
+  const wc = $('wCanvas'), wx = wc.getContext('2d');
+  function drawWave(dt) {
+    const W = wc.clientWidth, H = wc.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
+    if (wc.width !== Math.round(W * d) || wc.height !== Math.round(H * d)) { wc.width = Math.round(W * d); wc.height = Math.round(H * d); }
+    wx.setTransform(d, 0, 0, d, 0, 0); wx.clearRect(0, 0, W, H);
+    // grade: janela de 10 ms
+    wx.strokeStyle = 'rgba(255,255,255,.08)'; wx.lineWidth = 1; wx.beginPath();
+    for (let i = 1; i < 10; i++) { const x = W * i / 10; wx.moveTo(x, 0); wx.lineTo(x, H); }
+    wx.moveTo(0, H / 2); wx.lineTo(W, H / 2); wx.stroke();
+    wx.fillStyle = 'rgba(200,189,214,.8)'; wx.font = '12px Inter, sans-serif'; wx.fillText('janela de 10 milissegundos', 10, H - 10);
+    wPh += dt * (playing ? .6 : .15);
+    const cycles = fHz * .01, A = (H * .4) * fAmp;
+    const g = wx.createLinearGradient(0, 0, W, 0); g.addColorStop(0, '#f2c46d'); g.addColorStop(1, '#b48be6');
+    wx.strokeStyle = g; wx.lineWidth = 2.5; wx.lineJoin = 'round'; wx.beginPath();
+    const N = Math.min(2400, Math.max(400, Math.round(cycles * 40)));
+    for (let i = 0; i <= N; i++) { const x = i / N; const y = H / 2 - A * sample(fType, x * cycles + wPh); i ? wx.lineTo(x * W, y) : wx.moveTo(x * W, y); }
+    wx.stroke();
+    if (playing) { wx.globalAlpha = .25; wx.lineWidth = 8; wx.stroke(); wx.globalAlpha = 1; }
+  }
+  function wLoop(now) { if (!fOn) return; const dt = Math.min(.05, wLast ? (now - wLast) / 1000 : .016); wLast = now; drawWave(dt); if (motion) wRaf = requestAnimationFrame(wLoop); }
+  const wStart = () => { cancelAnimationFrame(wRaf); wLast = 0; if (motion) wRaf = requestAnimationFrame(wLoop); else drawWave(0); };
+  motionListeners.push(() => { if (fOn) wStart(); });
+  addEventListener('resize', () => { if (fOn && !motion) drawWave(0); });
+  setHz(432);
+  enter.frequencias = () => { fOn = true; Fairy.color([180, 200, 255]); Fairy.go(wc, .9, .12); wStart(); };
+  leave.frequencias = () => { fOn = false; cancelAnimationFrame(wRaf); stopTone(); };
+
+  /* =============== segurança do áudio =============== */
+  addEventListener('keydown', e => { if (e.key === 'Escape') { if (playing) stopTone(); Sound.stopPad(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { stopTone(); Sound.stopPad(); } });
+  onSoundOn = () => { if (cOn) Sound.pad(cA.f); };
+
+  route();
+  Fairy.start();
+})();
+</script>
+</body>
+</html>
