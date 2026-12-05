@@ -13,6 +13,10 @@ var dark=t==='dark'||(t!=='light'&&window.matchMedia&&matchMedia('(prefers-color
 d.setAttribute('data-theme',dark?'dark':'light');if([88,100,112,125,150].indexOf(f)<0)f=100;d.style.fontSize=f+'%';
 var m=document.querySelector('meta[name="theme-color"]');if(m&&dark)m.setAttribute('content','#17111d');})();
 </script>
+<script>
+(function(){var d=document.documentElement;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash.length>1)return;
+d.classList.add('intro-pending');setTimeout(function(){if(!window.__introStarted)d.classList.remove('intro-pending');},3000);}catch(e){}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -369,12 +373,696 @@ footer a{color:#fff}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* ---------- Abertura "A Magia do Toque" ---------- */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+html.intro-pending,html.intro-on{overflow:hidden}
+.intro{position:fixed;inset:0;z-index:1000;background:#07091a;color:#fbefd5;transition:opacity .45s}
+.intro[hidden]{display:none}
+html.intro-pending .intro[hidden]{display:block}
+.intro.live{background:transparent}
+.intro.out{opacity:0;pointer-events:none}
+.intro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.intro-skip,.intro-snd{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,232,190,.5);background:rgba(10,8,22,.5);color:#fbefd5;font:600 .9rem/1 'Inter',system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.intro-skip:hover,.intro-snd:hover{background:rgba(255,232,190,.16)}
+.intro-skip:focus-visible,.intro-snd:focus-visible,.intro-vol input:focus-visible{outline:3px solid #f2c46d;outline-offset:3px}
+.intro-skip svg,.intro-snd svg{width:18px;height:18px}
+.intro-skip{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px}
+.intro-sound{position:absolute;left:16px;bottom:max(16px,env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.intro-snd[aria-pressed="true"]{background:rgba(242,196,109,.22);border-color:#f2c46d}
+.intro-vol{display:flex;align-items:center;gap:8px;font:500 .8rem 'Inter',sans-serif;color:#fbefd5}
+.intro-vol[hidden]{display:none}
+.intro-vol input{width:120px;accent-color:#f2c46d;min-height:32px}
+.intro-cap{position:absolute;left:50%;bottom:calc(16vh + 20px);transform:translate(-50%,10px);width:min(88vw,620px);margin:0;text-align:center;font:italic 500 clamp(1.3rem,3.8vw,2rem)/1.25 'Cormorant Garamond',Georgia,serif;color:#fff3dc;opacity:0;transition:opacity .5s,transform .6s;text-shadow:0 2px 22px rgba(0,0,0,.75);pointer-events:none}
+.intro-cap.show{opacity:1;transform:translate(-50%,0)}
+.intro.short .intro-cap{display:none}
+.intro-title{position:absolute;left:50%;top:57%;transform:translate(-50%,14px);width:min(90vw,640px);text-align:center;color:#3d2b52;opacity:0;transition:opacity .4s,transform .9s;pointer-events:none}
+.intro-title.show{opacity:1;transform:translate(-50%,0)}
+.it-name{display:block;font:italic 600 clamp(2.5rem,8.5vw,4.6rem)/1 'Cormorant Garamond',Georgia,serif}
+.it-kind{display:block;margin:10px 0 16px;font:600 .78rem/1 'Inter',sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#82602a}
+.it-line{display:block;font:500 clamp(1.15rem,3.4vw,1.55rem)/1.35 'Cormorant Garamond',Georgia,serif}
+@media(max-width:559px){.intro-snd span{font-size:.85rem}.intro-vol input{width:96px}}
+
+/* borboleta pousada no logotipo */
+header .logo{position:relative;padding-right:26px}
+.perch{position:absolute;right:0;top:-4px;width:22px;height:18px;opacity:0;transition:opacity .6s;pointer-events:none}
+html.perch-on .perch{opacity:1}
+.perch svg{width:100%;height:100%;overflow:visible}
+.perch .pw{transform-origin:12px 10px;animation:perch-flap 7s ease-in-out infinite}
+@keyframes perch-flap{0%,78%,100%{transform:scaleX(1)}83%{transform:scaleX(.35)}88%{transform:scaleX(1)}92%{transform:scaleX(.5)}96%{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.perch .pw{animation:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"Vanessa's Massoterapia","description":"Massoterapia, Quick Massage, drenagem linfática e reflexologia em Campinas. Parcerias de bem-estar (wellness) para empresas e eventos.","telephone":"+55 19 92000-5690","email":"vanessaaquick@gmail.com","url":"https://www.instagram.com/vanessasmassoterapia/","address":{"@type":"PostalAddress","streetAddress":"Rua Rachid Elias Zakia, 181 - Clube AABB","addressLocality":"Campinas","addressRegion":"SP","addressCountry":"BR"},"paymentAccepted":"Pix, dinheiro, cartão de crédito, cartão de débito","areaServed":"Campinas, SP"}
 </script>
 </head>
 <body>
+<div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Abertura animada do site" hidden>
+  <canvas aria-hidden="true"></canvas>
+  <p class="sr-only">Abertura animada: uma borboleta de luz se transforma em uma pequena fada, leva uma pausa de cuidado a uma pessoa cansada e a uma equipe de trabalho, e volta a ser borboleta para apresentar o site da Vanessa Alves, massoterapeuta.</p>
+  <button class="intro-skip" type="button">Pular abertura<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></button>
+  <div class="intro-sound">
+    <button class="intro-snd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Ativar som</span></button>
+    <label class="intro-vol" hidden>Volume <input type="range" min="0" max="100" step="5" value="50"></label>
+  </div>
+  <p class="intro-cap" aria-hidden="true"></p>
+  <div class="intro-title" aria-hidden="true"><span class="it-name">Vanessa Alves</span><span class="it-kind">Massoterapia</span><span class="it-line">Seu corpo merece uma pausa.<br>Seu bem-estar merece atenção.</span></div>
+</div>
+<script>
+(() => {
+  /* ======================================================================
+     A MAGIA DO TOQUE — abertura cinematográfica (canvas 2D, sem bibliotecas)
+     Cenas: 1 luz e borboleta · 2 fada · 3 cuidado individual ·
+            4 bem-estar na equipe · 5 volta à borboleta, círculo e site
+     Regras: pular sempre visível; som só com clique; respeita
+     prefers-reduced-motion; quem volta vê versão curta; link direto
+     para uma seção (#...) entra sem abertura; falhas → site normal.
+     ====================================================================== */
+  const html = document.documentElement;
+  const root = document.getElementById('intro');
+  window.__introStarted = true;
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  const perchOn = () => html.classList.add('perch-on');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cv = root && root.querySelector('canvas');
+  let ctx = null;
+  try { ctx = cv && cv.getContext('2d'); } catch (e) { ctx = null; }
+
+  const TAU = Math.PI * 2;
+  const clamp = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const sm = x => x * x * (3 - 2 * x);
+  const ease = (a, b, t) => sm(clamp((t - a) / (b - a)));
+  const seg = (a, b, t) => clamp((t - a) / (b - a));
+  const mixc = (c1, c2, k) => [0, 1, 2].map(i => Math.round(lerp(c1[i], c2[i], k)));
+  const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+  const bez = (p0, p1, p2, p3, u) => {
+    const v = 1 - u;
+    return [v*v*v*p0[0] + 3*v*v*u*p1[0] + 3*v*u*u*p2[0] + u*u*u*p3[0],
+            v*v*v*p0[1] + 3*v*v*u*p1[1] + 3*v*u*u*p2[1] + u*u*u*p3[1]];
+  };
+
+  /* ---------------- estado ---------------- */
+  const isMobile = matchMedia('(max-width: 700px)').matches;
+  let lite = isMobile || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 2;
+  let W = 0, H = 0, S = 0, cx = 0, cy = 0, dpr = 1;
+  const SPEED = 1.15;                 // ~7,5 s no total (briefing: 5 a 8 s)
+  let T = 0, END = 8.6, last = 0, running = false, raf = 0, finished = true, flapPhase = 0;
+  let frames = 0, slowAcc = 0, mistBurst = false, fired = new Set(), lastFocus = null, watchdog = 0;
+  let parts = [], ambientAcc = 0, emitAcc = 0, shortMode = false, perchTarget = null;
+
+  /* --------- sprites de brilho (rápidos de desenhar) --------- */
+  const sprite = (r, g, b, soft) => {
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, `rgba(${r},${g},${b},1)`);
+    gr.addColorStop(soft ? .5 : .22, `rgba(${r},${g},${b},${soft ? .35 : .5})`);
+    gr.addColorStop(1, `rgba(${r},${g},${b},0)`);
+    x.fillStyle = gr; x.fillRect(0, 0, 64, 64); return c;
+  };
+  const SPR = ctx ? { gold: sprite(255, 214, 130), white: sprite(255, 247, 222), amber: sprite(255, 170, 70), mist: sprite(96, 104, 136, true) } : {};
+
+  /* ---------------- partículas ---------------- */
+  const maxP = () => (lite ? 110 : 280);
+  function emit(x, y, o = {}) {
+    if (parts.length >= maxP()) parts.shift();
+    parts.push({ x, y, vx: o.vx || 0, vy: o.vy || 0, life: 0, ttl: o.ttl || 1.4, s: o.s || S * .02,
+      spr: o.spr || 'gold', a: o.a == null ? 1 : o.a, drag: o.drag == null ? .6 : o.drag, g: o.g || 0, tw: Math.random() * TAU });
+  }
+  function stepParts(dt) {
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i]; p.life += dt;
+      if (p.life >= p.ttl) { parts.splice(i, 1); continue; }
+      const d = Math.max(0, 1 - p.drag * dt); p.vx *= d; p.vy *= d; p.vy += p.g * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt;
+    }
+  }
+  function drawParts(mode) {
+    ctx.globalCompositeOperation = mode === 'mist' ? 'source-over' : 'lighter';
+    for (const p of parts) {
+      if ((p.spr === 'mist') !== (mode === 'mist')) continue;
+      const k = p.life / p.ttl, a = p.a * Math.sin(Math.PI * k) * (.75 + .25 * Math.sin(p.tw + p.life * 7));
+      if (a <= .01) continue;
+      const sz = p.s * (p.spr === 'mist' ? 1 + k * 1.6 : 1);
+      ctx.globalAlpha = a; ctx.drawImage(SPR[p.spr], p.x - sz / 2, p.y - sz / 2, sz, sz);
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  }
+
+  /* ---------------- asas (borboleta e fada) ---------------- */
+  const WING = (() => {
+    if (!ctx) return null;
+    const p = new Path2D();
+    p.moveTo(0, 0); p.bezierCurveTo(.25, -.55, .85, -.88, 1.05, -.56);
+    p.bezierCurveTo(1.2, -.3, .95, -.05, .55, .04); p.bezierCurveTo(.35, .08, .15, .05, 0, 0); p.closePath();
+    p.moveTo(0, .02); p.bezierCurveTo(.35, .1, .86, .18, .86, .5);
+    p.bezierCurveTo(.86, .79, .45, .8, .28, .56); p.bezierCurveTo(.12, .38, .05, .2, 0, .02); p.closePath();
+    return p;
+  })();
+  const VEINS = [[.9, -.6], [1.0, -.22], [.62, .02], [.75, .42], [.4, .62]];
+
+  // ink: 0 = luz sobre o escuro; 1 = tinta âmbar sobre fundo claro (círculo)
+  function drawWings(size, open, alpha, ink, fairy) {
+    const sx = .1 + .9 * open;
+    const c0 = mixc([255, 244, 206], [236, 150, 40], ink), c1 = mixc([255, 198, 96], [196, 104, 22], ink), c2 = mixc([240, 140, 40], [140, 70, 16], ink);
+    const ga = fairy ? .55 : 1;
+    for (const side of [1, -1]) {
+      ctx.save(); ctx.scale(side * size * sx, size);
+      const g = ctx.createRadialGradient(.15, -.05, 0, .25, 0, 1.15);
+      g.addColorStop(0, rgb(c0, .95 * alpha * ga)); g.addColorStop(.5, rgb(c1, .62 * alpha * ga)); g.addColorStop(1, rgb(c2, .12 * alpha * ga));
+      ctx.fillStyle = g; ctx.fill(WING);
+      ctx.lineWidth = 1.3 / size; ctx.strokeStyle = rgb(mixc([255, 230, 160], [150, 80, 20], ink), .85 * alpha);
+      ctx.stroke(WING);
+      ctx.lineWidth = .7 / size; ctx.strokeStyle = rgb(mixc([255, 240, 200], [150, 80, 20], ink), .32 * alpha);
+      ctx.beginPath(); for (const v of VEINS) { ctx.moveTo(.02, .01); ctx.quadraticCurveTo(v[0] * .5, v[1] * .3, v[0], v[1]); } ctx.stroke();
+      ctx.fillStyle = rgb([255, 255, 255], (fairy ? .7 : .55) * alpha * (1 - ink * .6));
+      for (const d of [[.92, -.55, .035], [.78, -.7, .025], [1.0, -.36, .022], [.7, .55, .03]]) { ctx.beginPath(); ctx.arc(d[0], d[1], d[2], 0, TAU); ctx.fill(); }
+      ctx.restore();
+    }
+  }
+
+  function drawButterfly(x, y, size, open, alpha, ink = 0, rot = 0) {
+    if (alpha <= .01) return;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+    if (!ink && !lite) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = .45 * alpha; ctx.drawImage(SPR.amber, -size * 1.4, -size * 1.4, size * 2.8, size * 2.8); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
+    drawWings(size, open, alpha, ink, false);
+    const bc = mixc([255, 240, 200], [92, 50, 14], ink);
+    ctx.fillStyle = rgb(bc, alpha);
+    ctx.beginPath(); ctx.ellipse(0, size * .12, size * .045, size * .3, 0, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, -size * .2, size * .06, 0, TAU); ctx.fill();
+    ctx.strokeStyle = rgb(bc, .8 * alpha); ctx.lineWidth = Math.max(1, size * .018);
+    ctx.beginPath(); ctx.moveTo(-size * .02, -size * .25); ctx.quadraticCurveTo(-size * .12, -size * .48, -size * .2, -size * .52);
+    ctx.moveTo(size * .02, -size * .25); ctx.quadraticCurveTo(size * .12, -size * .48, size * .2, -size * .52); ctx.stroke();
+    ctx.restore();
+  }
+
+  /* ---------------- fada (figura de luz) ----------------
+     u = altura aproximada da figura em px. Origem = cintura. */
+  function drawFairy(x, y, u, o) {
+    const a = o.alpha; if (a <= .01) return;
+    const t = o.t;
+    ctx.save(); ctx.translate(x, y); ctx.scale(o.spin == null ? 1 : o.spin, 1);
+    // aura
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = .55 * a; ctx.drawImage(SPR.gold, -u * .75, -u * .9, u * 1.5, u * 1.5);
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    // asas nas costas
+    ctx.save(); ctx.translate(0, -u * .21); drawWings(u * .4, o.flap, a, 0, true); ctx.restore();
+    const L = Math.max(1, u * .012);
+    const gold = (al) => `rgba(255,222,150,${al * a})`;
+    // cabelo esvoaçante
+    const sw = Math.sin(t * 2.4) * .02, sw2 = Math.sin(t * 2.4 + 1) * .025;
+    ctx.fillStyle = `rgba(255,196,96,${.55 * a})`;
+    ctx.beginPath(); ctx.moveTo(-.03 * u, -.37 * u);
+    ctx.bezierCurveTo(-.13 * u, -.38 * u, -.17 * u, -.24 * u, (-.15 + sw) * u, -.13 * u);
+    ctx.bezierCurveTo((-.13 + sw2) * u, -.05 * u, (-.06 + sw) * u, -.12 * u, -.05 * u, -.22 * u);
+    ctx.bezierCurveTo(-.03 * u, -.28 * u, .0, -.32 * u, .045 * u, -.33 * u); ctx.closePath(); ctx.fill();
+    // vestido de luz
+    const w = i => Math.sin(t * 3 + i) * .012 * u;
+    const dg = ctx.createLinearGradient(0, -.12 * u, 0, .2 * u);
+    dg.addColorStop(0, `rgba(255,240,200,${.95 * a})`); dg.addColorStop(.6, `rgba(255,200,110,${.5 * a})`); dg.addColorStop(1, `rgba(255,170,70,${.15 * a})`);
+    ctx.fillStyle = dg;
+    ctx.beginPath(); ctx.moveTo(-.022 * u, -.12 * u);
+    ctx.bezierCurveTo(-.09 * u, -.06 * u, -.14 * u, .06 * u, -.16 * u, .16 * u + w(0));
+    ctx.quadraticCurveTo(-.1 * u, .2 * u + w(1), -.04 * u, .17 * u + w(2));
+    ctx.quadraticCurveTo(0, .21 * u + w(3), .045 * u, .17 * u + w(4));
+    ctx.quadraticCurveTo(.1 * u, .2 * u + w(5), .16 * u, .15 * u + w(6));
+    ctx.bezierCurveTo(.14 * u, .06 * u, .09 * u, -.06 * u, .022 * u, -.12 * u); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = gold(.7); ctx.lineWidth = L; ctx.stroke();
+    // pernas (rastro de luz)
+    ctx.strokeStyle = gold(.55); ctx.lineWidth = L * 1.3; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-.02 * u, .16 * u); ctx.quadraticCurveTo(-.03 * u, .23 * u, -.06 * u, .29 * u);
+    ctx.moveTo(.025 * u, .16 * u); ctx.quadraticCurveTo(.04 * u, .22 * u, .075 * u, .26 * u); ctx.stroke();
+    // tronco
+    ctx.fillStyle = `rgba(255,236,196,${.95 * a})`;
+    ctx.beginPath(); ctx.moveTo(-.034 * u, -.26 * u); ctx.lineTo(.034 * u, -.26 * u);
+    ctx.quadraticCurveTo(.03 * u, -.16 * u, .021 * u, -.11 * u); ctx.lineTo(-.021 * u, -.11 * u);
+    ctx.quadraticCurveTo(-.03 * u, -.16 * u, -.034 * u, -.26 * u); ctx.fill();
+    ctx.strokeStyle = gold(.9); ctx.lineWidth = L; ctx.stroke();
+    // braços: repouso → gesto
+    const arm = (side, k, dir, openK) => {
+      const sx = side * .034 * u, sy = -.25 * u;
+      let hx = side * .065 * u, hy = -.1 * u;                                   // repouso
+      const ox = side * .17 * u, oy = -.31 * u;                                 // abertos
+      hx = lerp(hx, ox, openK); hy = lerp(hy, oy, openK);
+      if (k > 0) { const rx = sx + Math.cos(dir) * .2 * u, ry = sy + Math.sin(dir) * .2 * u; hx = lerp(hx, rx, k); hy = lerp(hy, ry, k); }
+      const ex = (sx + hx) / 2 + side * .03 * u, ey = (sy + hy) / 2 + .025 * u;
+      ctx.strokeStyle = gold(.92); ctx.lineWidth = L * 1.25;
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(ex, ey, hx, hy); ctx.stroke();
+      return [hx, hy];
+    };
+    const hl = arm(-1, 0, 0, o.armOpen || 0);
+    const hr = arm(1, o.reach || 0, o.dir || 0, o.armOpen || 0);
+    // cabeça
+    const hg = ctx.createRadialGradient(-.01 * u, -.345 * u, 0, 0, -.33 * u, .05 * u);
+    hg.addColorStop(0, `rgba(255,250,236,${a})`); hg.addColorStop(1, `rgba(255,214,150,${.95 * a})`);
+    ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(0, -.33 * u, .046 * u, 0, TAU); ctx.fill();
+    if (u > 90) { // expressão serena: olhos fechados e sorriso discreto
+      ctx.strokeStyle = `rgba(150,90,40,${.75 * a})`; ctx.lineWidth = Math.max(.8, u * .005);
+      ctx.beginPath();
+      ctx.arc(-.016 * u, -.336 * u, .009 * u, .15 * Math.PI, .85 * Math.PI);
+      ctx.moveTo(.025 * u, -.336 * u); ctx.arc(.016 * u, -.336 * u, .009 * u, .15 * Math.PI, .85 * Math.PI);
+      ctx.moveTo(.009 * u, -.312 * u); ctx.arc(0, -.318 * u, .01 * u, .25 * Math.PI, .75 * Math.PI);
+      ctx.stroke();
+    }
+    // brilho nas mãos
+    ctx.globalCompositeOperation = 'lighter';
+    for (const h of [hl, hr]) { ctx.globalAlpha = .8 * a; ctx.drawImage(SPR.white, h[0] - u * .05, h[1] - u * .05, u * .1, u * .1); }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    ctx.restore();
+    const s = o.spin == null ? 1 : o.spin;
+    return [x + hr[0] * s, y + hr[1]];  // posição da mão direita na tela
+  }
+
+  /* ---------------- pessoa estilizada (busto) ---------------- */
+  function bustPath(relax) {
+    const sl = 1 - relax, p = new Path2D();
+    const xs = .27 - .035 * sl, ys = .03 + .055 * sl;
+    p.moveTo(-xs, ys);
+    p.bezierCurveTo(-.13, ys - .05, -.06, -.015, -.026, -.02);
+    p.lineTo(.026, -.02);
+    p.bezierCurveTo(.06, -.015, .13, ys - .05, xs, ys);
+    p.bezierCurveTo(xs + .06, .13, xs + .07, .33, xs + .04, .58);
+    p.lineTo(-xs - .04, .58);
+    p.bezierCurveTo(-xs - .07, .33, -xs - .06, .13, -xs, ys);
+    p.closePath();
+    return p;
+  }
+  function headPos(relax) { const sl = 1 - relax; return { x: .012 * sl, y: -.165 + .05 * sl, r: -.16 * sl }; }
+
+  function drawBust(x, y, s, relax, alpha, rimX) {
+    if (alpha <= .01) return null;
+    const tone = mixc([104, 116, 150], [250, 218, 168], relax), dark = mixc([40, 46, 70], [120, 80, 50], relax);
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.globalAlpha = alpha;
+    const path = bustPath(relax);
+    const g = ctx.createLinearGradient(0, -.02, 0, .58);
+    g.addColorStop(0, rgb(tone, .95)); g.addColorStop(.55, rgb(dark, .7)); g.addColorStop(1, rgb(dark, 0));
+    ctx.fillStyle = g; ctx.fill(path);
+    // pescoço e cabeça
+    const hp = headPos(relax);
+    ctx.fillStyle = rgb(tone, .95);
+    ctx.beginPath(); ctx.moveTo(-.03, -.02); ctx.lineTo(-.028 + hp.x * .5, hp.y + .05); ctx.lineTo(.028 + hp.x * .5, hp.y + .05); ctx.lineTo(.03, -.02); ctx.fill();
+    ctx.save(); ctx.translate(hp.x, hp.y); ctx.rotate(hp.r);
+    const hg = ctx.createRadialGradient(-.02, -.03, .01, 0, 0, .1);
+    hg.addColorStop(0, rgb(mixc(tone, [255, 255, 255], .25), 1)); hg.addColorStop(1, rgb(tone, .95));
+    ctx.fillStyle = hg; ctx.beginPath(); ctx.ellipse(0, 0, .072, .088, 0, 0, TAU); ctx.fill();
+    ctx.restore();
+    // contorno de luz (lado da fada)
+    ctx.lineWidth = 2 / s; const rc = mixc([150, 165, 205], [255, 214, 140], relax), sg = ctx.createLinearGradient(0, -.02, 0, .5);
+    sg.addColorStop(0, rgb(rc, .55 + .3 * relax)); sg.addColorStop(1, rgb(rc, 0)); ctx.strokeStyle = sg;
+    ctx.stroke(path);
+    ctx.restore(); ctx.globalAlpha = 1;
+    return path;
+  }
+
+  /* ---------------- áudio original (Web Audio) ---------------- */
+  const sound = (() => {
+    let ac = null, master = null, nodes = [], on = false;
+    let vol = parseFloat(store.get('vm-vol')); if (!(vol >= 0 && vol <= 100)) vol = 50;
+    const level = () => (on ? vol / 100 * .22 : 0);           // teto seguro
+    function build() {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+      ac = new AC(); master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+      // vento leve: ruído filtrado com respiração lenta
+      const len = ac.sampleRate * 2, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+      let b = 0; for (let i = 0; i < len; i++) { b = .985 * b + .015 * (Math.random() * 2 - 1); d[i] = b * 4; }
+      const src = ac.createBufferSource(); src.buffer = buf; src.loop = true;
+      const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 520; bp.Q.value = .6;
+      const wg = ac.createGain(); wg.gain.value = .3;
+      const lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = .15; lg.gain.value = .14;
+      lfo.connect(lg); lg.connect(wg.gain); src.connect(bp); bp.connect(wg); wg.connect(master);
+      src.start(); lfo.start(); nodes.push(src, lfo);
+      // fundo harmônico suave (ré maior aberto)
+      for (const f of [146.83, 220]) {
+        const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.value = .035;
+        o.connect(g); g.connect(master); o.start(); nodes.push(o);
+      }
+      return true;
+    }
+    function chime(f, v = .5, delay = 0) {
+      if (!on || !ac) return;
+      const t0 = ac.currentTime + delay;
+      for (const [m, k] of [[1, 1], [2.4, .35]]) {
+        const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f * m;
+        g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(.28 * v * k, t0 + .012);
+        g.gain.exponentialRampToValueAtTime(.0001, t0 + 1.6);
+        o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + 1.7);
+      }
+    }
+    function swell(f0, f1, dur, v = .25) {
+      if (!on || !ac) return;
+      const t0 = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter();
+      o.type = 'triangle'; o.frequency.setValueAtTime(f0, t0); o.frequency.exponentialRampToValueAtTime(f1, t0 + dur);
+      lp.type = 'lowpass'; lp.frequency.value = 1800;
+      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(.12 * v, t0 + dur * .7); g.gain.linearRampToValueAtTime(0, t0 + dur + .4);
+      o.connect(lp); lp.connect(g); g.connect(master); o.start(t0); o.stop(t0 + dur + .5);
+    }
+    return {
+      get on() { return on; }, get vol() { return vol; },
+      enable() {
+        if (!ac && !build()) return false;
+        on = true; if (ac.state === 'suspended') ac.resume();
+        master.gain.setTargetAtTime(level(), ac.currentTime, .3); return true;
+      },
+      disable() { on = false; if (ac) master.gain.setTargetAtTime(0, ac.currentTime, .08); },
+      setVol(v) { vol = v; store.set('vm-vol', v); if (ac) master.gain.setTargetAtTime(level(), ac.currentTime, .05); },
+      stop() {
+        on = false; if (!ac) return;
+        const a = ac; master.gain.setTargetAtTime(0, a.currentTime, .12);
+        setTimeout(() => { nodes.forEach(n => { try { n.stop(); } catch (e) {} }); try { a.close(); } catch (e) {} }, 600);
+        ac = null; nodes = [];
+      },
+      chime, swell
+    };
+  })();
+  const NOTES = [587.33, 739.99, 880, 987.77, 1174.66, 1479.98];
+  const pick = () => NOTES[(Math.random() * NOTES.length) | 0];
+  const EVENTS = [
+    [0.15, () => sound.chime(1174.66, .35)],
+    [0.8, () => sound.chime(880, .3)], [1.3, () => sound.chime(pick(), .25)], [1.8, () => sound.chime(pick(), .25)],
+    [2.15, () => { [587.33, 739.99, 880, 1174.66].forEach((f, i) => sound.chime(f, .32, i * .14)); sound.swell(220, 440, 1) }],
+    [3.85, () => { [1479.98, 1174.66, 1479.98].forEach((f, i) => sound.chime(f, .22, i * .09)); }],
+    [4.25, () => { [293.66, 369.99, 440].forEach(f => sound.chime(f, .3)); }],
+    [5.1, () => sound.chime(987.77, .25)], [5.35, () => sound.chime(1174.66, .25)], [5.6, () => sound.chime(1479.98, .25)],
+    [6.15, () => { [1174.66, 880, 739.99, 587.33].forEach((f, i) => sound.chime(f, .28, i * .12)); }],
+    [6.55, () => sound.swell(196, 784, .95, .3)],
+    [7.5, () => { [293.66, 440, 587.33, 739.99].forEach((f, i) => sound.chime(f, .3, i * .05)); }],
+  ];
+
+  /* ---------------- layout ---------------- */
+  function resize() {
+    W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, lite ? 1.5 : 2);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    S = Math.min(W, H * .95); cx = W / 2; cy = H * .48;
+  }
+
+  /* ---------------- cenas ---------------- */
+  const NIGHT = [[7, 9, 24], [18, 15, 40]];
+  function background(t, personA, tensP, officeA, tensO) {
+    let top = NIGHT[0], bot = NIGHT[1];
+    if (personA > 0) { top = mixc(top, mixc([16, 20, 40], [42, 26, 26], 1 - tensP), personA); bot = mixc(bot, mixc([34, 38, 62], [96, 58, 32], 1 - tensP), personA); }
+    if (officeA > 0) { top = mixc(top, mixc([12, 20, 42], [46, 30, 26], 1 - tensO), officeA); bot = mixc(bot, mixc([30, 42, 70], [108, 70, 38], 1 - tensO), officeA); }
+    const warm = ease(5.9, 6.6, t); top = mixc(top, [30, 18, 26], warm * .7); bot = mixc(bot, [70, 40, 26], warm * .7);
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, rgb(top)); g.addColorStop(1, rgb(bot));
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  function vignette() {
+    const g = ctx.createRadialGradient(cx, cy, S * .25, cx, cy, Math.hypot(W, H) * .65);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.55)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+
+  function drawOffice(t, a, relaxes, tens) {
+    if (a <= .01) return;
+    ctx.save(); ctx.globalAlpha = a;
+    // janelas ao fundo
+    const ww = W * .13, wh = H * .34, wy = H * .1;
+    for (let i = 0; i < 5; i++) {
+      const wx = W * (.06 + i * .19);
+      const g = ctx.createLinearGradient(0, wy, 0, wy + wh);
+      g.addColorStop(0, rgb(mixc([70, 96, 150], [255, 200, 130], 1 - tens), .2)); g.addColorStop(1, rgb(mixc([40, 56, 96], [180, 120, 70], 1 - tens), .05));
+      ctx.fillStyle = g; ctx.fillRect(wx, wy, ww, wh);
+    }
+    // luzes do teto esquentando
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 3; i++) {
+      const lx = W * (.2 + i * .3), lg = ctx.createRadialGradient(lx, 0, 0, lx, 0, H * .7);
+      lg.addColorStop(0, rgb([255, 190, 110], .28 * (1 - tens))); lg.addColorStop(1, 'rgba(255,190,110,0)');
+      ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    // pessoas, monitores e mesa
+    const ps = Math.min(S * .42, W * .52), ay = H * .56;
+    const xs = [.2, .5, .8];
+    xs.forEach((fx, i) => {
+      const x = W * fx; drawBust(x, ay, ps, relaxes[i], a);
+      // monitor visto de trás
+      const mw = ps * .5, mh = ps * .3, mx = x - mw / 2, my = ay + ps * .2;
+      ctx.fillStyle = '#141522'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(mx, my, mw, mh, 6) : ctx.rect(mx, my, mw, mh); ctx.fill();
+      const eg = ctx.createLinearGradient(0, my - 6, 0, my + 4);
+      eg.addColorStop(0, 'rgba(0,0,0,0)'); eg.addColorStop(1, rgb(mixc([120, 170, 255], [255, 200, 120], relaxes[i]), .5));
+      ctx.fillStyle = eg; ctx.fillRect(mx, my - 6, mw, 10);
+    });
+    const dy = ay + ps * .5;
+    const dg = ctx.createLinearGradient(0, dy, 0, H);
+    dg.addColorStop(0, rgb(mixc([46, 52, 78], [110, 76, 52], 1 - tens))); dg.addColorStop(1, rgb([10, 10, 20]));
+    ctx.fillStyle = dg; ctx.fillRect(0, dy, W, H - dy);
+    ctx.fillStyle = rgb(mixc([120, 140, 190], [255, 214, 150], 1 - tens), .45); ctx.fillRect(0, dy, W, 2);
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+
+  /* ---------------- quadro a quadro ---------------- */
+  const CAP = root ? root.querySelector('.intro-cap') : null;
+  const TITLE = root ? root.querySelector('.intro-title') : null;
+  let capState = '';
+  function setCap(txt) { if (txt === capState) return; capState = txt; CAP.classList.remove('show'); if (txt) { CAP.textContent = txt; void CAP.offsetWidth; CAP.classList.add('show'); } }
+
+  function render(t, dt) {
+    ctx.clearRect(0, 0, W, H);
+    const fade = 1 - ease(7.95, 8.6, t);                 // revela o site no final
+    const personA = ease(3.0, 3.4, t) * (1 - ease(4.6, 4.85, t));
+    const officeA = ease(4.85, 5.1, t) * (1 - ease(5.9, 6.25, t));
+    const relaxP = ease(4.0, 4.7, t), tensP = 1 - relaxP;
+    const rel = [5.1, 5.35, 5.6].map(ti => ease(ti, ti + .45, t)), tensO = 1 - (rel[0] + rel[1] + rel[2]) / 3;
+
+    ctx.globalAlpha = fade;
+    background(t, personA, tensP, officeA, tensO);
+    ctx.globalAlpha = 1;
+
+    // partículas ambientes discretas
+    ambientAcc += dt * (lite ? 7 : 14) * ease(0.2, 1.2, t);
+    while (ambientAcc > 1) { ambientAcc--; emit(Math.random() * W, H * (.2 + Math.random() * .85), { vx: (Math.random() - .5) * 8, vy: -8 - Math.random() * 14, ttl: 3 + Math.random() * 2, s: S * (.008 + Math.random() * .012), a: .5, drag: 0 }); }
+
+    // ponto de luz inicial
+    const pointA = ease(0, .5, t) * (1 - ease(.9, 1.4, t));
+    if (pointA > 0) {
+      const r = S * (.04 + .02 * Math.sin(t * 5));
+      ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = pointA;
+      ctx.drawImage(SPR.white, cx - r, cy - r, r * 2, r * 2); ctx.drawImage(SPR.gold, cx - r * 3, cy - r * 3, r * 6, r * 6);
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    }
+
+    // cena 4 — equipe
+    drawOffice(t, officeA * fade, rel, tensO);
+
+    // cena 3 — pessoa
+    const ps = S * .8, PAx = cx - S * .06, PAy = cy + S * .1;
+    const shoulder = [PAx + .24 * ps, PAy + .02 * ps];
+    if (personA > .01) {
+      const path = drawBust(PAx, PAy, ps, relaxP, personA * fade);
+      // onda luminosa que percorre a silhueta
+      const wk = seg(3.95, 4.65, t);
+      if (wk > 0 && wk < 1 && path) {
+        ctx.save(); ctx.translate(PAx, PAy); ctx.scale(ps, ps); ctx.clip(path);
+        const r = wk * .9, sx = (shoulder[0] - PAx) / ps, sy = (shoulder[1] - PAy) / ps;
+        const g = ctx.createRadialGradient(sx, sy, Math.max(0, r - .14), sx, sy, r);
+        g.addColorStop(0, 'rgba(255,214,140,0)'); g.addColorStop(.7, `rgba(255,220,150,${.75 * Math.sin(Math.PI * wk) * personA})`); g.addColorStop(1, 'rgba(255,220,150,0)');
+        ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.fillRect(-1, -1, 2, 2);
+        ctx.restore(); ctx.globalCompositeOperation = 'source-over';
+      }
+      // névoa de cansaço
+      if (t < 4.0 && tensP > .1) {
+        emitAcc += dt * (lite ? 14 : 26) * personA;
+        while (emitAcc > 1) { emitAcc--; const k = Math.random() * 2 - 1; emit(PAx + k * .3 * ps, PAy + (Math.random() * .25 - .02) * ps, { spr: 'mist', vx: (Math.random() - .5) * 10, vy: -6 - Math.random() * 8, ttl: 1.6, s: S * .09, a: .55, drag: .2 }); }
+      }
+      if (t >= 4.0 && !mistBurst) {             // a névoa vira brilho
+        mistBurst = true;
+        for (const p of parts) if (p.spr === 'mist') { p.spr = 'gold'; p.s *= .25; p.life = 0; p.ttl = .9; const an = Math.atan2(p.y - shoulder[1], p.x - shoulder[0]); p.vx = Math.cos(an) * 60; p.vy = Math.sin(an) * 60 - 20; p.a = .8; }
+      }
+    }
+    drawParts('mist');
+
+    // ---------- fada / borboleta: posição e pose ----------
+    let bx = cx, by = cy - S * .05, bAlpha = 0, fAlpha = 0, flapF = 13, bSize = S * .17, ink = 0, landing = 0, rot = 0;
+    const fu = S * (W < 600 ? .5 : .42);
+    if (t < 2.0) {                                   // cena 1: voo de entrada
+      const u = ease(.5, 2.0, t);
+      const p = bez([-W * .08, H * .28], [W * .32, H * .02], [W * .22, H * .68], [cx, cy - S * .05], u);
+      bx = p[0] + Math.sin(t * 4.2) * S * .02 * (1 - u); by = p[1] + Math.sin(t * 6.1) * S * .015;
+      rot = Math.sin(t * 3) * .18 * (1 - u); bAlpha = ease(.5, .9, t);
+      flapF = lerp(14, 6, ease(1.6, 2.3, t));
+    } else bAlpha = 1 - ease(2.25, 2.85, t);
+    fAlpha = ease(2.35, 3.0, t) * (1 - ease(6.3, 6.75, t));
+    // trajetória da fada
+    let fx = cx, fy = cy - S * .05, reach = 0, dir = 0, armOpen = 0, spin = 1;
+    fy += Math.sin(t * 2.6) * S * .012;
+    armOpen = ease(2.6, 3.0, t) * (1 - ease(3.1, 3.4, t)) + ease(6.0, 6.25, t) * (1 - ease(6.4, 6.7, t));
+    const fTarget = [shoulder[0] + S * .17, shoulder[1] - S * .19];
+    if (t >= 3.15 && t < 4.95) {
+      const k = ease(3.15, 3.85, t); fx = lerp(fx, fTarget[0], k); fy = lerp(fy, fTarget[1], k);
+      const k2 = ease(4.45, 4.95, t); fx = lerp(fx, W * .06, k2); fy = lerp(fy, cy - S * .2, k2);
+      reach = ease(3.65, 3.95, t) * (1 - ease(4.4, 4.7, t));
+      dir = Math.atan2(shoulder[1] - (fy - fu * .25), shoulder[0] - fx);
+    } else if (t >= 4.95 && t < 5.9) {               // cena 4: atravessa o escritório
+      const k = ease(4.95, 5.85, t); fx = lerp(W * .06, W * .94, k); fy = cy - S * .2 + Math.sin(k * TAU * 1.5) * S * .04;
+    } else if (t >= 5.9) {                           // cena 5: volta ao centro e gira
+      const k = ease(5.9, 6.35, t); fx = lerp(W * .94, cx, k); fy = lerp(cy - S * .2, cy - S * .05, k) + Math.sin(t * 2.6) * S * .012 * (1 - k);
+      spin = Math.cos(ease(6.0, 6.7, t) * TAU * 2);
+      if (Math.abs(spin) < .2) spin = spin < 0 ? -.2 : .2;
+    }
+    if (t >= 6.3) { bx = fx; by = fy; bAlpha = ease(6.3, 6.7, t); flapF = lerp(9, 3, ease(6.6, 7.4, t)); }
+    // brilho de fundo atrás da personagem
+    const lightA = Math.max(bAlpha, fAlpha) * fade;
+    if (lightA > 0) {
+      const lx = fAlpha > bAlpha ? fx : bx, ly = fAlpha > bAlpha ? fy : by, R = S * .45;
+      const lg = ctx.createRadialGradient(lx, ly, 0, lx, ly, R);
+      lg.addColorStop(0, `rgba(255,190,100,${.22 * lightA})`); lg.addColorStop(1, 'rgba(255,190,100,0)');
+      ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = lg; ctx.fillRect(lx - R, ly - R, R * 2, R * 2); ctx.globalCompositeOperation = 'source-over';
+    }
+
+    // transformação: partículas que convergem / dispersam
+    const conv = (t > 2.1 && t < 2.95) || (t > 6.05 && t < 6.6);
+    if (conv) {
+      emitAcc += dt * (lite ? 50 : 110);
+      while (emitAcc > 1) { emitAcc--; const an = Math.random() * TAU, r = S * (.18 + Math.random() * .15), ox = Math.cos(an) * r, oy = Math.sin(an) * r;
+        emit(fx + ox, fy + oy, { vx: -ox * 1.6, vy: -oy * 1.6, ttl: .6, s: S * .014, drag: .2, spr: Math.random() < .3 ? 'white' : 'gold' }); }
+    }
+    // rastro de voo
+    const moving = (t > .6 && t < 2.1) || (t > 3.15 && t < 3.9) || (t > 4.5 && t < 6.35);
+    if (moving) {
+      const px = bAlpha > fAlpha ? bx : fx, py = bAlpha > fAlpha ? by : fy + fu * .1;
+      if (Math.random() < (lite ? .5 : .9)) emit(px + (Math.random() - .5) * S * .04, py + (Math.random() - .5) * S * .04, { vx: (Math.random() - .5) * 20, vy: 10 + Math.random() * 20, ttl: 1.1, s: S * (.01 + Math.random() * .012) });
+    }
+    // gesto: partículas das mãos
+    if (t > 3.7 && t < 4.5 && personA > .5) {
+      const n = lite ? 2 : 4;
+      for (let i = 0; i < n; i++) { const hx = fx + Math.cos(dir) * fu * .2, hy = fy - fu * .25 + Math.sin(dir) * fu * .2;
+        emit(hx, hy, { vx: (shoulder[0] - hx) * (1.2 + Math.random()) + (Math.random() - .5) * 40, vy: (shoulder[1] - hy) * (1.2 + Math.random()) + (Math.random() - .5) * 40, ttl: .9, s: S * .015, drag: 1.2 }); }
+    }
+    // cena 4: brilho sobre cada pessoa quando a fada passa
+    if (officeA > .5) rel.forEach((r, i) => { if (r > .05 && r < .7 && Math.random() < (lite ? .35 : .7)) { const x = W * [.2, .5, .8][i]; emit(x + (Math.random() - .5) * S * .2, H * .5 + (Math.random() - .5) * S * .15, { vy: -20, ttl: 1.2, s: S * .014 }); } });
+
+    // círculo luminoso (transição para o site)
+    const cR = ease(6.55, 7.55, t) * Math.hypot(W, H) * .78;
+    if (cR > 1) {
+      ctx.globalAlpha = fade;
+      const g = ctx.createRadialGradient(cx, cy - S * .05, 0, cx, cy - S * .05, cR);
+      g.addColorStop(0, 'rgba(255,250,234,1)'); g.addColorStop(.8, 'rgba(255,232,176,1)'); g.addColorStop(1, 'rgba(250,200,120,1)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy - S * .05, cR, 0, TAU); ctx.fill();
+      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,214,130,.9)'; ctx.stroke();
+      ctx.globalAlpha = 1;
+      ink = clamp(cR / (S * .5));
+    }
+
+    drawParts('light');
+
+    // borboleta (inclusive o pouso no logotipo)
+    if (t >= 7.45 && !perchTarget) {
+      const el = document.querySelector('header .logo .perch') || document.querySelector('header .logo');
+      const r = el && el.getBoundingClientRect();
+      perchTarget = r && r.width ? [r.left + r.width / 2, r.top + r.height / 2] : [W * .22, 34];
+    }
+    if (t >= 7.45 && perchTarget) {
+      landing = ease(7.45, 8.45, t);
+      const p = bez([cx, cy - S * .05], [cx + W * .2, cy - H * .25], [perchTarget[0] + W * .12, perchTarget[1] + H * .05], perchTarget, landing);
+      bx = p[0]; by = p[1]; bSize = lerp(S * .17, 11, ease(7.45, 8.15, t));
+      flapF = lerp(7, 2, landing); ink = lerp(ink, 1 - fade * .0, 1);
+    }
+    flapPhase += dt * flapF;
+    let open = .55 + .45 * Math.sin(flapPhase);
+    if (t > 6.6 && t < 7.6) open = lerp(open, 1, ease(6.6, 7.0, t));        // abre as asas
+    if (landing > .95) open = lerp(open, .75, (landing - .95) * 20);
+    if (bAlpha > .01) drawButterfly(bx, by, bSize, open, bAlpha * (landing > 0 ? 1 : 1), ink, rot);
+    if (fAlpha > .01) {
+      const fo = { alpha: fAlpha * fade, flap: .5 + .5 * Math.sin(flapPhase * .9), t, reach, dir, armOpen, spin };
+      drawFairy(fx, fy, fu, fo);
+    }
+
+    ctx.globalAlpha = fade * .9; vignette(); ctx.globalAlpha = 1;
+
+    // legendas e título
+    if (!shortMode) setCap(t > 3.35 && t < 4.7 ? 'Uma pausa de cuidado pode transformar o dia de uma pessoa.' : t > 5.05 && t < 6.15 ? 'E o ambiente de uma equipe inteira.' : '');
+    TITLE.classList.toggle('show', t > 6.95 && t < 7.55);
+
+    // sons programados
+    for (const [et, fn] of EVENTS) if (t >= et && !fired.has(et)) { fired.add(et); if (t - et < .3) fn(); }
+  }
+
+  /* ---------------- ciclo de vida ---------------- */
+  function frame(now) {
+    if (!running) return;
+    raf = requestAnimationFrame(frame);
+    const ms = last ? now - last : 16; last = now;
+    const dt = Math.min(.05, Math.max(0, ms / 1000));
+    frames++;
+    if (frames > 5 && frames < 60) slowAcc += ms > 45 ? 1 : 0;
+    if (frames === 60 && slowAcc > 30 && T < 6.4 && !shortMode) { lite = true; T = 6.4; }   // aparelho lento: vai direto ao final
+    T += dt * SPEED;
+    try { stepParts(dt); render(T, dt); } catch (e) { finish(); return; }
+    if (frames === 1) root.classList.add('live');
+    if (T >= END) finish();
+  }
+
+  const inertEls = () => [...document.body.children].filter(el => el !== root && el.tagName !== 'SCRIPT');
+
+  function start(full) {
+    if (!finished) return;
+    finished = false; shortMode = !full;
+    T = shortMode ? 6.25 : 0; END = 8.6; last = 0; frames = 0; slowAcc = 0; flapPhase = 0;
+    parts = []; mistBurst = false; fired = new Set(EVENTS.filter(e => e[0] < T).map(e => e[0])); capState = '';
+    root.hidden = false; root.classList.remove('out', 'live'); root.classList.toggle('short', shortMode);
+    html.classList.add('intro-on'); html.classList.remove('perch-on');
+    inertEls().forEach(el => { el.inert = true; });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { if (!finished) inertEls().forEach(el => { el.inert = true; }); }, { once: true });
+    resize();
+    perchTarget = null;
+    lastFocus = document.activeElement;
+    root.querySelector('.intro-skip').focus({ preventScroll: true });
+    running = true; raf = requestAnimationFrame(frame);
+    clearTimeout(watchdog); watchdog = setTimeout(finish, 15000);      // nunca prende o visitante
+  }
+
+  function finish() {
+    if (finished) return;
+    finished = true; running = false; cancelAnimationFrame(raf); clearTimeout(watchdog);
+    sound.stop(); updateSoundUI();
+    store.set('vm-intro', String(Date.now()));
+    inertEls().forEach(el => { el.inert = false; });
+    html.classList.remove('intro-on', 'intro-pending'); perchOn();
+    root.classList.add('out');
+    setTimeout(() => { root.hidden = true; root.classList.remove('out'); ctx.clearRect(0, 0, W, H); setCap(''); TITLE.classList.remove('show'); }, 450);
+    const target = lastFocus && lastFocus !== document.body && document.contains(lastFocus) ? lastFocus : document.getElementById('inicio');
+    if (target) { if (!target.hasAttribute('tabindex') && target.id === 'inicio') target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true }); }
+  }
+
+  /* ---------------- controles ---------------- */
+  const sndBtn = root && root.querySelector('.intro-snd'), volBox = root && root.querySelector('.intro-vol'), vol = volBox && volBox.querySelector('input');
+  function updateSoundUI() {
+    if (!sndBtn) return;
+    sndBtn.setAttribute('aria-pressed', String(sound.on));
+    sndBtn.querySelector('span').textContent = sound.on ? 'Som ligado' : 'Ativar som';
+    volBox.hidden = !sound.on;
+  }
+
+  if (!root || !ctx || reduce) {                    // sem abertura: site direto
+    if (root) root.remove(); html.classList.remove('intro-pending'); perchOn();
+    window.__playIntro = () => {};
+    return;
+  }
+  vol.value = sound.vol;
+  root.querySelector('.intro-skip').addEventListener('click', finish);
+  sndBtn.addEventListener('click', () => { if (sound.on) sound.disable(); else sound.enable(); updateSoundUI(); });
+  vol.addEventListener('input', () => sound.setVol(+vol.value));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !finished) finish(); });
+  addEventListener('resize', () => { if (!finished) resize(); });
+  document.addEventListener('visibilitychange', () => { last = 0; });
+  // botões de caminho dentro do título final
+  root.querySelectorAll('[data-intro-go]').forEach(a => a.addEventListener('click', () => finish()));
+  window.__playIntro = () => start(true);
+
+  // primeira visita: abertura completa; quem volta em até 30 dias: versão curta;
+  // link direto para uma seção: sem abertura
+  const seen = parseInt(store.get('vm-intro'), 10);
+  if (html.classList.contains('intro-pending')) {
+    const recent = seen && Date.now() - seen < 30 * 864e5;
+    start(!recent);
+  } else { root.hidden = true; perchOn(); }
+})();
+</script>
 
 <!-- ============ BIBLIOTECA DE ÍCONES E FIGURAS (SVG inline) ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -426,7 +1114,7 @@ footer a{color:#fff}
 
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#inicio">Vanessa's Massoterapia</a>
+    <a class="logo" href="#inicio">Vanessa's Massoterapia<span class="perch" aria-hidden="true"><svg viewBox="0 0 24 20"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d27a"/><stop offset="1" stop-color="#c98a2e"/></linearGradient></defs><g class="pw" fill="url(#pg)"><path d="M12 10C10 3 4 1 2 3.5.5 5.5 3 9 12 10.5ZM12 10.5C6 11 3.5 14 5 16.5 6.5 18.5 10 16 12 10.5Z"/><path d="M12 10C14 3 20 1 22 3.5 23.5 5.5 21 9 12 10.5ZM12 10.5C18 11 20.5 14 19 16.5 17.5 18.5 14 16 12 10.5Z"/></g><ellipse cx="12" cy="11" rx=".9" ry="4" fill="#7a4a14"/></svg></span></a>
     <nav aria-label="Principal">
       <ul class="menu">
         <li><a href="#servicos">Serviços</a></li>
@@ -466,8 +1154,8 @@ footer a{color:#fff}
       <p class="lead">Massoterapia individual, com escuta e técnica, para aliviar dores, inchaço e a tensão da vida corrida. Hora marcada e atenção só para você, no Clube AABB, em Campinas.</p>
       <div class="btns">
         <a class="btn primary" href="#orcamento"><svg class="ic"><use href="#i-send"/></svg>Quero meu horário</a>
-        <a class="btn ghost" href="#servicos">Ver os cuidados</a>
-        <a class="btn ghost" href="#empresas">Para empresas e RH</a>
+        <a class="btn ghost" href="#servicos">Quero cuidar de mim</a>
+        <a class="btn ghost" href="#empresas">Quero cuidar da minha equipe</a>
       </div>
       <ul class="chips">
         <li><svg class="ic"><use href="#i-user"/></svg>Atendimento 100% individual</li>
@@ -872,6 +1560,8 @@ footer a{color:#fff}
       <div class="seg"><button type="button" data-theme-set="auto" aria-pressed="false">Automático</button><button type="button" data-theme-set="light" aria-pressed="false">Claro</button><button type="button" data-theme-set="dark" aria-pressed="false">Escuro</button></div></div>
     <div class="a11y-row"><span class="a11y-lbl">Movimento</span>
       <button class="a11y-btn" id="motionBtn" type="button" aria-pressed="false"><span>Pausar animações</span></button></div>
+    <div class="a11y-row" id="introRow"><span class="a11y-lbl">Abertura</span>
+      <button class="a11y-btn" id="introReplay" type="button">Rever abertura animada</button></div>
     <button class="a11y-reset" id="a11yReset" type="button">Restaurar texto e aparência</button>
   </div>
 </div>
@@ -1121,6 +1811,9 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   btn.addEventListener('click', () => setOpen(panel.hidden));
   document.addEventListener('click', e => { if (!panel.hidden && !e.target.closest('#a11y')) setOpen(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { setOpen(false); btn.focus(); } });
+  const replay = $('introReplay');
+  if (!document.getElementById('intro')) $('introRow').hidden = true;
+  else replay.addEventListener('click', () => { setOpen(false); scrollTo(0, 0); window.__playIntro && window.__playIntro(); });
   applyFs(); applyTheme();
   const refit = () => window.__fitNav && window.__fitNav();
   down.addEventListener('click', refit); up.addEventListener('click', refit); $('a11yReset').addEventListener('click', refit);
