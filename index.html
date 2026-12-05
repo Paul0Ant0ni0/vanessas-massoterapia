@@ -51,6 +51,27 @@ header{position:sticky;top:0;z-index:30;background:rgba(248,243,246,.93);backdro
 .menu a:hover{color:var(--plum);border-color:var(--mauve)}
 @media(min-width:900px){.menu{display:flex}}
 
+/* ---------- Navegação: menu móvel, seção ativa, voltar ao topo ---------- */
+.menu a[aria-current="true"]{color:var(--plum);border-color:var(--purple)}
+.menu a.pill[aria-current="true"]{background:var(--plum)}
+.menu-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--plum);cursor:pointer}
+.menu-btn svg{width:22px;height:22px}
+.menu-btn .x,.menu-btn[aria-expanded="true"] .bars{display:none}
+.menu-btn[aria-expanded="true"] .x{display:block}
+.mnav{position:absolute;top:100%;left:0;right:0;background:var(--blush);border-bottom:1px solid var(--line);box-shadow:var(--shadow);padding:6px 24px 20px;max-height:calc(100vh - 68px);overflow:auto}
+.mnav[hidden]{display:none}
+.mnav ul{list-style:none}
+.mnav li a{display:flex;align-items:center;min-height:52px;font-size:1.05rem;font-weight:500;color:var(--plum);text-decoration:none;border-bottom:1px solid var(--line)}
+.mnav li a[aria-current="true"]{color:var(--purple);font-weight:700}
+.mnav .btn{margin-top:16px;width:100%}
+@media(min-width:900px){.menu-btn,.mnav{display:none!important}}
+@media(max-width:559px){.nav>.btn.sm{display:none}}
+#inicio:focus{outline:none}
+.totop{position:fixed;right:16px;bottom:84px;z-index:39;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--purple);background:#fff;color:var(--plum);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop:hover{background:var(--lilac)}
+.totop svg{width:22px;height:22px}
+
 /* ---------- Botões (hierarquia: primário sólido, secundário contorno) ---------- */
 .btn{display:inline-flex;align-items:center;gap:10px;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font-weight:600;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s,background .2s}
 .btn:hover{transform:translateY(-2px)}
@@ -371,7 +392,20 @@ footer a{color:#fff}
       </ul>
     </nav>
     <a class="btn primary sm" href="#orcamento">Pedir orçamento</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Abrir menu"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
+  <nav class="mnav" id="mnav" aria-label="Menu" hidden>
+    <ul>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#empresas">Para empresas</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#avaliacoes">Avaliações</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#orcamento">Orçamento</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a class="btn primary" href="#orcamento">Pedir orçamento</a>
+  </nav>
 </header>
 
 <main id="conteudo">
@@ -783,6 +817,7 @@ footer a{color:#fff}
 </footer>
 
 <button class="a11y-toggle" id="motionBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v16M18 4v16"/></svg><span>Pausar animações</span></button>
+<button class="totop" id="toTop" type="button" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <a class="float" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a>
 
 <!-- VLibras: tradutor de Português para Libras (Governo Federal) -->
@@ -991,6 +1026,39 @@ document.getElementById('corpMail').addEventListener('click', () => {
 /* Revelar ao rolar */
 const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+<!-- ===================== NAVEGAÇÃO: menu móvel, seção ativa, voltar ao topo ===================== -->
+<script>
+(() => {
+  const btn = document.getElementById('menuBtn'), panel = document.getElementById('mnav'), top = document.getElementById('toTop');
+  const setOpen = o => { btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'Fechar menu' : 'Abrir menu'); panel.hidden = !o; };
+  btn.addEventListener('click', () => setOpen(panel.hidden));
+  panel.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('click', e => { if (!panel.hidden && !e.target.closest('header')) setOpen(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { setOpen(false); btn.focus(); } });
+  matchMedia('(min-width:900px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
+
+  // voltar ao topo: aparece depois de ~1 tela de rolagem
+  const onScroll = () => top.classList.toggle('show', scrollY > innerHeight * .8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  top.addEventListener('click', () => {
+    scrollTo({ top: 0, behavior: window.__motion === false ? 'auto' : 'smooth' });
+    const t = document.getElementById('inicio'); t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true });
+  });
+
+  // destaque da seção atual no menu
+  const links = [...document.querySelectorAll('.menu a[href^="#"], .mnav li a[href^="#"]')];
+  const secs = [...new Set(['inicio', ...links.map(a => a.getAttribute('href').slice(1))])].map(id => document.getElementById(id)).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return;
+      links.forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id));
+      links.forEach(a => { if (a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'true'); });
+    }), { rootMargin: '-40% 0px -55% 0px' });
+    secs.forEach(sec => io.observe(sec));
+  }
+})();
 </script>
 
 <!-- ===================== BORBOLETAS 3D (Three.js) ===================== -->
