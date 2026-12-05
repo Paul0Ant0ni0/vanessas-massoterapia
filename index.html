@@ -470,7 +470,8 @@ html.perch-on .perch{opacity:1}
   const isMobile = matchMedia('(max-width: 700px)').matches;
   let lite = isMobile || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 2;
   let W = 0, H = 0, S = 0, cx = 0, cy = 0, dpr = 1;
-  const SPEED = 1.15;                 // ~7,5 s no total (briefing: 5 a 8 s)
+  // ritmo: desacelera onde há texto para ler (legendas e nome), ~13 s no total
+  const speedAt = t => (t >= 3.3 && t < 4.7) || (t >= 5.0 && t < 6.2) ? .5 : (t >= 6.9 && t < 7.55) ? .24 : .85;
   let T = 0, END = 8.6, last = 0, running = false, raf = 0, finished = true, flapPhase = 0;
   let frames = 0, slowAcc = 0, mistBurst = false, fired = new Set(), lastFocus = null, watchdog = 0;
   let parts = [], ambientAcc = 0, emitAcc = 0, shortMode = false, perchTarget = null;
@@ -992,7 +993,7 @@ html.perch-on .perch{opacity:1}
     frames++;
     if (frames > 5 && frames < 60) slowAcc += ms > 45 ? 1 : 0;
     if (frames === 60 && slowAcc > 30 && T < 6.4 && !shortMode) { lite = true; T = 6.4; }   // aparelho lento: vai direto ao final
-    T += dt * SPEED;
+    T += dt * (shortMode ? 1 : speedAt(T));
     try { stepParts(dt); render(T, dt); } catch (e) { finish(); return; }
     if (frames === 1) root.classList.add('live');
     if (T >= END) finish();
@@ -1014,7 +1015,7 @@ html.perch-on .perch{opacity:1}
     lastFocus = document.activeElement;
     root.querySelector('.intro-skip').focus({ preventScroll: true });
     running = true; raf = requestAnimationFrame(frame);
-    clearTimeout(watchdog); watchdog = setTimeout(finish, 15000);      // nunca prende o visitante
+    clearTimeout(watchdog); watchdog = setTimeout(finish, 25000);      // nunca prende o visitante
   }
 
   function finish() {
